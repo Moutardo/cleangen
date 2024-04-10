@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 import { program } from "commander";
-import { loadCommands } from "../commands";
+import { registerScaffolders } from "../scaffolders";
 
 program
   .version('1.0.0')
   .description('CLEAN ARCHITECTURE GENERATOR');
 
-loadCommands(program);
-
-//// Program parser
-program.parse(process.argv);
+registerScaffolders(program).then(() => {
+  //// Program parser
+  program.parse(process.argv);
+});

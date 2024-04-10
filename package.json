@@ -23,6 +23,8 @@
     "figlet": "^1.7.0",
     "handlebars": "^4.7.8",
     "inquirer": "^8.2.6",
+    "reflect-metadata": "^0.2.2",
+    "tsyringe": "^4.8.0",
     "typescript": "^5.4.2",
     "winston": "^3.12.0"
   },
