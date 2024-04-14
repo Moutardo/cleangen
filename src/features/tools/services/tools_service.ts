@@ -4,7 +4,7 @@ import { sl } from "../../../injection_container";
 import { FilesService } from "../../files_entries/services/files_service";
 import { PrompterService } from "../../prompter/services/prompter_service";
 import { Prompter } from "../../prompter/entities/prompter";
-import { plural } from "pluralize";
+import { WordsService } from "../../words/services/words_service";
 
 export interface ToolsService {
     scaffolderName: string;
@@ -16,7 +16,7 @@ export interface ToolsService {
     saveTemplate(dest: string, fileName: string, template: string): void;
     askQuestion(prompter: Prompter<any>): Promise<any>;
     askMultipleChoiceQuestion(prompter: Prompter<any>): Promise<any>;
-    pluralize(word: string): string;
+    getPlural(word: string): string;
 }
 
 export class ToolsServiceImplementation implements ToolsService {
@@ -24,6 +24,7 @@ export class ToolsServiceImplementation implements ToolsService {
     private filesService: FilesService = sl.resolve("FilesService");
     private templeterService: TempleterService = sl.resolve("TempleterService");
     private prompterService: PrompterService = sl.resolve("PrompterService");
+    private wordsService: WordsService = sl.resolve("WordsService");
 
     scaffolderName: string;
     basePath: string;
@@ -64,7 +65,7 @@ export class ToolsServiceImplementation implements ToolsService {
     askMultipleChoiceQuestion(promter: Prompter<any>): Promise<string[]> {
         return this.prompterService.askMultipleChoiceQuestion(promter);
     }
-    pluralize(word: string): string {
-        return plural(word);
+    getPlural(word: string): string {
+        return this.wordsService.getPlural(word);
     }
 }

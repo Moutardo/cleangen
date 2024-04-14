@@ -51,9 +51,9 @@ export const generate: Action<Options, Data> = {
                     return entity.split("_").map(e => capitalizeFirstLetter(e)).join("");
                 }
 
-                const entityPlural = tools.pluralize(options.entity);
+                const entityPlural = tools.getPlural(options.entity);
                 const className = buildClassName(options.entity);
-                const classNamePlural = tools.pluralize(className);
+                const classNamePlural = tools.getPlural(className);
 
                 return { ...data, entityPlural, className, classNamePlural };
             }
