@@ -132,7 +132,7 @@ export const generate: Action<Options, Data> = {
                     runners: [
                         {
                             type: "template",
-                            src: "templates",
+                            src: "templates/usecases",
                             srcName: "gets.hbs",
                             dest: "{{directory}}/domain/usecases",
                             destName: "get_{{entityPlural}}.dart"
@@ -149,7 +149,7 @@ export const generate: Action<Options, Data> = {
                     runners: [
                         {
                             type: "template",
-                            src: "templates",
+                            src: "templates/usecases",
                             srcName: "get.hbs",
                             dest: "{{directory}}/domain/usecases",
                             destName: "get_{{entity}}.dart"
@@ -166,7 +166,7 @@ export const generate: Action<Options, Data> = {
                     runners: [
                         {
                             type: "template",
-                            src: "templates",
+                            src: "templates/usecases",
                             srcName: "add.hbs",
                             dest: "{{directory}}/domain/usecases",
                             destName: "add_{{entity}}.dart"
@@ -183,7 +183,7 @@ export const generate: Action<Options, Data> = {
                     runners: [
                         {
                             type: "template",
-                            src: "templates",
+                            src: "templates/usecases",
                             srcName: "update.hbs",
                             dest: "{{directory}}/domain/usecases",
                             destName: "update_{{entity}}.dart"
@@ -200,7 +200,7 @@ export const generate: Action<Options, Data> = {
                     runners: [
                         {
                             type: "template",
-                            src: "templates",
+                            src: "templates/usecases",
                             srcName: "delete.hbs",
                             dest: "{{directory}}/domain/usecases",
                             destName: "delete_{{entity}}.dart"
