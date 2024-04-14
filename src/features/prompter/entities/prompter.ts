@@ -1,8 +1,8 @@
 type PrompterType = "checkbox" | "list";
 
-export type Prompter = ({
+export type Prompter<O> = ({
     question: string;
-    name: string,
+    name: O,
 }) &
     ({
         type: "input",
