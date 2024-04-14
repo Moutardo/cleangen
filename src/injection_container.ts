@@ -4,7 +4,7 @@ import { FilesServiceFSImplementation } from "./features/files_entries/services/
 import { PathServicePathImplementation } from "./features/files_entries/services/path_service";
 import { PrompterServiceInquirerImplementation } from "./features/prompter/services/prompter_service";
 import { TempleterServiceInquirerImplementation } from "./features/templater/services/templater_service";
-import { ScaffolderServiceImplementation } from "./features/scaffolder/services/scaffolder_service";
+import { ScaffolderServiceImplementation } from "./features/scaffolders/services/scaffolder_service";
 
 const sl = container;
 ///DI

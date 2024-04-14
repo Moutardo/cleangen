@@ -1,14 +1,14 @@
-import { FileEntry } from "../entities/file_entry";
-import { existsSync, lstatSync, readdirSync, readFileSync, writeFileSync, rmSync } from "fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import { singleton } from "tsyringe";
 
 export interface FilesService {
     dirEntryExist(path: string): boolean;
     getDirsEntries(path: string): string[];
     fileEntryExist(path: string): boolean;
-    getFilesEntries(path: string): FileEntry[];
-    getFileEntry(path: string): FileEntry;
-    addFileEntry(fileEntry: FileEntry): void;
+    getFilesEntries(path: string): string[];
+    getFileEntry(path: string): string;
+    addFileEntry(path: string, content: string): void;
+    addDirEntry(path: string): string | undefined;
     deleteFileEntry(path: string): void;
 }
 
@@ -30,9 +30,9 @@ export class FilesServiceFSImplementation implements FilesService {
     fileEntryExist(path: string): boolean {
         return existsSync(path) && lstatSync(path).isFile();
     }
-    getFilesEntries(path: string): FileEntry[] {
+    getFilesEntries(path: string): string[] {
         const files = readdirSync(path);
-        let res: FileEntry[] = [];
+        let res: string[] = [];
         for (const file of files) {
             const fullPath = `${path}/${file}`;
             if (this.fileEntryExist(fullPath))
@@ -40,12 +40,14 @@ export class FilesServiceFSImplementation implements FilesService {
         }
         return res;
     }
-    getFileEntry(path: string): FileEntry {
-        const content = readFileSync(path, "utf8");
-        return { path, content } as FileEntry;
+    getFileEntry(path: string): string {
+        return readFileSync(path, "utf8");
     }
-    addFileEntry(fileEntry: FileEntry): void {
-        return writeFileSync(fileEntry.path, fileEntry.content, "utf8");
+    addFileEntry(path: string, content: string): void {
+        return writeFileSync(path, content, "utf8");
+    }
+    addDirEntry(path: string): string | undefined {
+        return mkdirSync(path, { recursive: true });
     }
     deleteFileEntry(path: string): void {
         return rmSync(path);
