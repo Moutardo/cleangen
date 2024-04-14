@@ -4,7 +4,7 @@ import { sl } from "../../../injection_container";
 import { PathService } from "../../files_entries/services/path_service";
 import { FilesService } from "../../files_entries/services/files_service";
 
-interface ScaffolderWithCommand extends Scaffolder<any, any> {
+interface ScaffolderWithCommand extends Scaffolder {
     command: string
 }
 
