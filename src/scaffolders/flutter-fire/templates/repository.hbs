@@ -1,0 +1,7 @@
+abstract class {{classNamePlural}}Repository {
+    ResultFuture<RemoteServiceResponse<List<{{className}}>>> get{{classNamePlural}}({RemoteServiceParams? remoteServiceParams});
+    ResultFuture<{{className}}> get{{className}}ById(String id);
+    ResultFuture<{{className}}> add{{className}}(Add{{className}}Dto add{{className}}Dto);
+    ResultFuture<{{className}}> update{{className}}ById(UpdateDto dto);
+    ResultFuture<{{className}}> delete{{className}}ById(String id);
+}

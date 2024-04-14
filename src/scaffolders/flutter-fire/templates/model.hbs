@@ -1,0 +1,25 @@
+class {{className}}Model extends {{className}} {
+{{#each variables}}
+    final {{type}}{{#if optional}}?{{/if}} {{variable}};
+{{/each}}
+
+const {{className}}Model({
+    {{#each variables}}{{#if optional}}{{else}}required {{/if}}this.{{variable}}{{#if @last}}{{else}},
+    {{/if}}{{/each}}
+    }):super(
+    {{#each variables}}{{variable}}: {{variable}}{{#if @last}}{{else}},
+    {{/if}}{{/each}});
+
+{{className}}Model.fromJson(DataMap json)
+    : this(
+    {{#each variables}}{{variable}}: json["{{variable}}"]{{#if @last}}{{else}},
+    {{/if}}{{/each}});
+
+DataMap toJson() => {
+    {{#each variables}}"{{variable}}": {{variable}}{{#if @last}}{{else}},
+    {{/if}}{{/each}}
+}..removeWhere((key, value) => value == null);
+
+@override
+List<Object?> get props => [{{#each variables}}{{variable}}{{#if @last}}{{else}}, {{/if}}{{/each}}];
+}

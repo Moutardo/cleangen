@@ -1,0 +1,264 @@
+import { Action } from "../../features/scaffolders/entities/action";
+
+type Options = {
+    directory: string,
+    entity: string,
+    templates: string[],
+    usecases: string[]
+}
+type variable = { type: string, optional: boolean, variable: string }
+type Data = {
+    className: string
+    classNamePlural: string
+    entityPlural: string
+    entityContent: string,
+    variables: variable[]
+}
+
+export const generate: Action<Options, Data> = {
+    command: "generate",
+    description: "Generate files",
+    options: [
+        {
+            description: "Directory",
+            shotForm: "d",
+            logForm: "directory",
+            type: "string"
+        },
+        {
+            description: "Entity",
+            shotForm: "e",
+            logForm: "entity",
+            type: "string"
+        },
+    ],
+    runners: [
+        {
+            type: "option",
+            prompter: { type: "input", question: "Directory name", name: "directory" }
+        },
+        {
+            type: "option",
+            prompter: { type: "input", question: "Entity name", name: "entity" }
+        },
+        {
+            type: "customForData",
+            runner({ data, options, tools }) {
+                const capitalizeFirstLetter = (str: string) => {
+                    return str.charAt(0).toUpperCase() + str.slice(1);
+                }
+                const buildClassName = (entity: string) => {
+                    return entity.split("_").map(e => capitalizeFirstLetter(e)).join("");
+                }
+
+                const entityPlural = tools.pluralize(options.entity);
+                const className = buildClassName(options.entity);
+                const classNamePlural = tools.pluralize(className);
+
+                return { ...data, entityPlural, className, classNamePlural };
+            }
+        },
+        {
+            type: "file",
+            subType: "readFile",
+            toDataKey: "entityContent",
+            src: "{{directory}}/domain/entities",
+            name: "{{entity}}.dart",
+        },
+        {
+            type: "customForData",
+            runner({ data }) {
+                const regex = /final\s+(\w+)(\s*\?)?\s+(\w+)\s*;/g;
+                let variables: variable[] = [];
+
+                let match;
+                while ((match = regex.exec(data.entityContent)) !== null) {
+                    variables.push({ type: match[1], optional: match[2] ? true : false, variable: match[3] })
+                }
+
+                return { ...data, variables };
+            }
+        },
+        {
+            type: "option",
+            prompter: {
+                name: "templates",
+                question: "Select file types :",
+                type: "checkbox",
+                options: ["model", "repository", "repository implementation", "data source", "usecases", "test"],
+            }
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("repository")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "repository.hbs",
+                    dest: "{{directory}}/domain/repositories",
+                    destName: "{{entityPlural}}_repository.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("usecases")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "option",
+                    prompter: {
+                        name: "usecases",
+                        type: "checkbox",
+                        options: ["gets", "get", "add", "update", "delete"],
+                        question: "Select usecases :"
+                    }
+                },
+                {
+                    type: "checker",
+                    check({ options }) {
+                        let canRun = false;
+                        if (options.usecases.includes("gets")) canRun = true;
+                        return canRun;
+                    },
+                    runners: [
+                        {
+                            type: "template",
+                            src: "templates",
+                            srcName: "gets.hbs",
+                            dest: "{{directory}}/domain/usecases",
+                            destName: "get_{{entityPlural}}.dart"
+                        }
+                    ]
+                },
+                {
+                    type: "checker",
+                    check({ options }) {
+                        let canRun = false;
+                        if (options.usecases.includes("get")) canRun = true;
+                        return canRun;
+                    },
+                    runners: [
+                        {
+                            type: "template",
+                            src: "templates",
+                            srcName: "get.hbs",
+                            dest: "{{directory}}/domain/usecases",
+                            destName: "get_{{entity}}.dart"
+                        }
+                    ]
+                },
+                {
+                    type: "checker",
+                    check({ options }) {
+                        let canRun = false;
+                        if (options.usecases.includes("add")) canRun = true;
+                        return canRun;
+                    },
+                    runners: [
+                        {
+                            type: "template",
+                            src: "templates",
+                            srcName: "add.hbs",
+                            dest: "{{directory}}/domain/usecases",
+                            destName: "add_{{entity}}.dart"
+                        }
+                    ]
+                },
+                {
+                    type: "checker",
+                    check({ options }) {
+                        let canRun = false;
+                        if (options.usecases.includes("update")) canRun = true;
+                        return canRun;
+                    },
+                    runners: [
+                        {
+                            type: "template",
+                            src: "templates",
+                            srcName: "update.hbs",
+                            dest: "{{directory}}/domain/usecases",
+                            destName: "update_{{entity}}.dart"
+                        }
+                    ]
+                },
+                {
+                    type: "checker",
+                    check({ options }) {
+                        let canRun = false;
+                        if (options.usecases.includes("delete")) canRun = true;
+                        return canRun;
+                    },
+                    runners: [
+                        {
+                            type: "template",
+                            src: "templates",
+                            srcName: "delete.hbs",
+                            dest: "{{directory}}/domain/usecases",
+                            destName: "delete_{{entity}}.dart"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("model")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "model.hbs",
+                    dest: "{{directory}}/data/models",
+                    destName: "{{entity}}_model.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("repository implementation")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "repository_implentation.hbs",
+                    dest: "{{directory}}/data/repositories",
+                    destName: "{{entityPlural}}_repository_implentation.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("data source")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "data_source.hbs",
+                    dest: "{{directory}}/data/data_sources",
+                    destName: "{{entityPlural}}_remote_data_source.dart"
+                }
+            ]
+        },
+    ],
+};

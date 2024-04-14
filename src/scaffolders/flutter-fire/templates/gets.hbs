@@ -1,0 +1,10 @@
+class Get{{classNamePlural}} extends UsecaseWithOptionalParams<RemoteServiceResponse<List<{{className}}>>, RemoteServiceParams?> {
+    final {{classNamePlural}}Repository _repository;
+
+    const Get{{classNamePlural}}(this._repository);
+
+    @override
+    ResultFuture<RemoteServiceResponse<List<{{className}}>>> call({RemoteServiceParams? params}) {
+        return _repository.get{{classNamePlural}}(remoteServiceParams: params);
+    }
+}

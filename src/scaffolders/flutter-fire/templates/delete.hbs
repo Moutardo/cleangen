@@ -1,0 +1,10 @@
+class Delete{{className}}ById extends UsecaseWithParams<{{className}}, String> {
+    final {{classNamePlural}}Repository _repository;
+
+    const Delete{{className}}ById(this._repository);
+
+    @override
+    ResultFuture<{{className}}> call(String id) {
+        return _repository.delete{{className}}ById(id);
+    }
+}

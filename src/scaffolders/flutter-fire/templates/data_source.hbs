@@ -1,0 +1,69 @@
+abstract class {{classNamePlural}}RemoteDataSource {
+    Future<RemoteServiceResponse<List<{{className}}Model>>> get{{classNamePlural}}({RemoteServiceParams? remoteServiceParams});
+    Future<{{className}}Model> get{{className}}ById(String id);
+    Future<{{className}}Model> add{{className}}(Add{{className}}Dto add{{className}}Dto);
+    Future<{{className}}Model> update{{className}}ById(UpdateDto dto);
+    Future<{{className}}Model> delete{{className}}ById(String id);
+}
+
+const get{{classNamePlural}}FunctionName = "get{{classNamePlural}}";
+const path = "{{entityPlural}}";
+
+class {{classNamePlural}}RemoteDataSourceImplementation implements {{classNamePlural}}RemoteDataSource {
+    final RemoteDataService remoteDataService;
+    final FirebaseCloudFunctionService firebaseCloudFunctionService;
+
+    {{classNamePlural}}RemoteDataSourceImplementation({required this.remoteDataService, required this.firebaseCloudFunctionService});
+
+    @override
+    Future<RemoteServiceResponse<List<{{className}}Model>>> get{{classNamePlural}}({RemoteServiceParams? remoteServiceParams}) async {
+        try {
+            final dynamic res = jsonDecode(await firebaseCloudFunctionService
+                .httpsCallable(get{{classNamePlural}}FunctionName, remoteServiceParams?.toJson()));
+      
+            if (res["data"] != null) {
+              return RemoteServiceResponse
+                .fromJson(res, (res["data"] as List).map((one) => {{className}}Model.fromJson(one as DataMap)).toList());
+            }
+            throw const ServerException(code: 500, message: "Erreur de recuperation des");
+        } on ServerException {
+            rethrow;
+        }
+    }
+    @override
+    Future<{{className}}Model> get{{className}}ById(String id) async {
+        try {
+            final res = await remoteDataService.get("path/id");
+            return {{className}}Model.fromJson(res);
+        } catch (e) {
+            throw const ServerException(code: 500, message: "Erreur de recuperation d");
+        }
+    }
+    @override
+    Future<{{className}}Model> add{{className}}(Add{{className}}Dto add{{className}}Dto) async {
+        try {
+            final res = await remoteDataService.post(path, body: add{{className}}Dto.toJson());
+            return {{className}}Model.fromJson(res);
+        } catch (e) {
+            throw const ServerException(code: 500, message: "Erreur d'ajout d");
+        }
+    }
+    @override
+    Future<{{className}}Model> update{{className}}ById(UpdateDto dto) async {
+        try {
+            final res = await remoteDataService.put("path/\{dto.id}", body: dto.data);
+            return {{className}}Model.fromJson(res);
+        } catch (e) {
+            throw const ServerException(code: 500, message: "Erreur de mise a jour d");
+        }
+    }
+    @override
+    Future<{{className}}Model> delete{{className}}ById(String id) async {
+        try {
+            final res = await remoteDataService.delete("path/id");
+            return {{className}}Model.fromJson(res);
+        } catch (e) {
+            throw const ServerException(code: 500, message: "Erreur de suppression d");
+        }
+    }
+}

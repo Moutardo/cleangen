@@ -1,0 +1,10 @@
+class Add{{className}} extends UsecaseWithParams<{{className}}, Add{{className}}Dto> {
+    final {{classNamePlural}}Repository _repository;
+
+    const Add{{className}}(this._repository);
+
+    @override
+    ResultFuture<{{className}}> call(Add{{className}}Dto dto) {
+        return _repository.add{{className}}(dto);
+    }
+}

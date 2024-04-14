@@ -1,0 +1,10 @@
+class Update{{className}}ById extends UsecaseWithParams<{{className}}, UpdateDto> {
+    final {{classNamePlural}}Repository _repository;
+
+    const Update{{className}}ById(this._repository);
+
+    @override
+    ResultFuture<{{className}}> call(UpdateDto dto) {
+        return _repository.update{{className}}ById(dto);
+    }
+}
