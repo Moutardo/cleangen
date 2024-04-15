@@ -85,7 +85,7 @@ export const generate: Action<Options, Data> = {
                 name: "templates",
                 question: "Select file types :",
                 type: "checkbox",
-                options: ["model", "repository", "repository implementation", "data source", "usecases", "test"],
+                options: ["model", "repository", "repository implementation", "data source", "usecases", "bloc", "test"],
             }
         },
         {
@@ -257,6 +257,37 @@ export const generate: Action<Options, Data> = {
                     srcName: "data_source.hbs",
                     dest: "{{directory}}/data/data_sources",
                     destName: "{{entityPlural}}_remote_data_source.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("bloc")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates/bloc",
+                    srcName: "bloc.hbs",
+                    dest: "{{directory}}/presentation/bloc",
+                    destName: "{{entityPlural}}_bloc.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/bloc",
+                    srcName: "event.hbs",
+                    dest: "{{directory}}/presentation/bloc",
+                    destName: "{{entityPlural}}_event.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/bloc",
+                    srcName: "state.hbs",
+                    dest: "{{directory}}/presentation/bloc",
+                    destName: "{{entityPlural}}_state.dart"
                 }
             ]
         },

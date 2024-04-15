@@ -1,0 +1,107 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/utils/event.dart';
+import '../../../../core/utils/state.dart';
+import '../../../../core/utils/typedef.dart';
+import '../../../../dto/add_{{entity}}_dto.dart';
+import '../../../../dto/update_dto.dart';
+import '../../domain/entities/{{entity}}.dart';
+import '../../domain/usecases/add_{{entity}}.dart';
+import '../../domain/usecases/delete_{{entity}}_by_id.dart';
+import '../../domain/usecases/get_{{entityPlural}}.dart';
+import '../../domain/usecases/update_{{entity}}_by_id.dart';
+
+part '{{entityPlural}}_event.dart';
+part '{{entityPlural}}_state.dart';
+
+class {{ClassNamePlural}}Bloc extends Bloc<{{ClassNamePlural}}Event, {{ClassNamePlural}}State> {
+  final Get{{ClassNamePlural}} get{{ClassNamePlural}};
+  final Add{{ClassName}} add{{ClassName}};
+  final Update{{ClassName}}ById update{{ClassName}}ById;
+  final Delete{{ClassName}}ById delete{{ClassName}}ById;
+
+  {{ClassNamePlural}}Bloc(
+      {required this.get{{ClassNamePlural}},
+      required this.add{{ClassName}},
+      required this.update{{ClassName}}ById,
+      required this.delete{{ClassName}}ById})
+      : super({{ClassNamePlural}}Initial()) {
+    on<Get{{ClassNamePlural}}Event>(_get{{ClassNamePlural}}Handler);
+    on<Add{{ClassName}}Event>(_add{{ClassName}}Handler);
+    on<Update{{ClassName}}ByIdEvent>(_update{{ClassName}}ByIdHandler);
+    on<Delete{{ClassName}}ByIdEvent>(_delete{{ClassName}}ByIdHandler);
+  }
+
+  Future<void> _get{{ClassNamePlural}}Handler(
+      Get{{ClassNamePlural}}Event event, Emitter<{{ClassNamePlural}}State> emit) async {
+    emit({{ClassNamePlural}}LoadingState());
+
+    final res = await get{{ClassNamePlural}}(params: event.remoteServiceParams);
+
+    res.fold((failure) => emit({{ClassNamePlural}}LoadingFailState(message: failure.message)),
+        ({{entityPlural}}) => emit({{ClassNamePlural}}LoadedState({{entityPlural}}: {{entityPlural}})));
+  }
+
+  Future<void> _add{{ClassName}}Handler(
+      Add{{ClassName}}Event event, Emitter<{{ClassNamePlural}}State> emit) async {
+    final state = this.state;
+
+    emit({{ClassName}}AddingState());
+
+    final res = await add{{ClassName}}(event.dto);
+
+    res.fold((failure) => emit({{ClassName}}AddingFailState(message: failure.message)),
+        ({{entity}}) {
+      emit({{ClassName}}AddedState({{entity}}: {{entity}}));
+      if (state is {{ClassNamePlural}}LoadedState) {
+        emit({{ClassNamePlural}}LoadedState(
+            {{entityPlural}}: RemoteServiceResponse(data: [...state.{{entityPlural}}.data, {{entity}}])));
+      }
+      return;
+    });
+  }
+
+  Future<void> _update{{ClassName}}ByIdHandler(
+      Update{{ClassName}}ByIdEvent event, Emitter<{{ClassNamePlural}}State> emit) async {
+    final state = this.state;
+
+    emit({{ClassName}}UpdatingByIdState());
+
+    final res = await update{{ClassName}}ById(event.dto);
+
+    res.fold((failure) => emit({{ClassName}}UpdatingByIdFailState(message: failure.message)),
+        ({{entity}}) {
+      emit({{ClassName}}UpdatedByIdState({{entity}}: {{entity}}));
+      if (state is {{ClassNamePlural}}LoadedState) {
+        emit({{ClassNamePlural}}LoadedState(
+            {{entityPlural}}: RemoteServiceResponse(data: [
+          ...state.{{entityPlural}}.data.where((element) => element.id != event.dto.id),
+          {{entity}}
+        ])));
+      }
+      return;
+    });
+  }
+
+  Future<void> _delete{{ClassName}}ByIdHandler(
+      Delete{{ClassName}}ByIdEvent event, Emitter<{{ClassNamePlural}}State> emit) async {
+    final state = this.state;
+
+    emit({{ClassName}}DeletingByIdState());
+
+    final res = await delete{{ClassName}}ById(event.id);
+
+    res.fold((failure) => emit({{ClassName}}DeletingByIdFailState(message: failure.message)),
+        ({{entity}}) {
+      emit({{ClassName}}DeletedByIdState({{entity}}: {{entity}}));
+
+      if (state is {{ClassNamePlural}}LoadedState) {
+        emit({{ClassNamePlural}}LoadedState(
+            {{entityPlural}}: RemoteServiceResponse(data: [
+          ...state.{{entityPlural}}.data.where((element) => element.id != event.id)
+        ])));
+      }
+      return;
+    });
+  }
+}

@@ -1,0 +1,41 @@
+part of '{{entityPlural}}_bloc.dart';
+
+abstract class {{ClassNamePlural}}Event extends BaseEvent {
+  const {{ClassNamePlural}}Event();
+
+  @override
+  List<Object> get props => [];
+}
+
+class Get{{ClassNamePlural}}Event extends {{ClassNamePlural}}Event {
+  final RemoteServiceParams? remoteServiceParams;
+
+  const Get{{ClassNamePlural}}Event({this.remoteServiceParams});
+}
+
+class Add{{ClassName}}Event extends {{ClassNamePlural}}Event {
+  final Add{{ClassName}}Dto dto;
+
+  const Add{{ClassName}}Event(this.dto);
+
+  @override
+  List<Object> get props => [dto];
+}
+
+class Update{{ClassName}}ByIdEvent extends {{ClassNamePlural}}Event {
+  final UpdateDto dto;
+
+  const Update{{ClassName}}ByIdEvent(this.dto);
+
+  @override
+  List<Object> get props => [dto];
+}
+
+class Delete{{ClassName}}ByIdEvent extends {{ClassNamePlural}}Event {
+  final String id;
+
+  const Delete{{ClassName}}ByIdEvent(this.id);
+
+  @override
+  List<Object> get props => [id];
+}
