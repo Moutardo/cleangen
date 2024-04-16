@@ -1,0 +1,47 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '{{entityPlural}}_repository.mock.dart';
+
+void main() {
+  late Add{{className}} usecase;
+  late {{classNamePlural}}Repository repository;
+
+  setUp(() {
+    repository = Mock{{classNamePlural}}Repository();
+    usecase = Add{{className}}(repository);
+  });
+
+  Add{{className}}Dto params = const Add{{className}}Dto(
+  );
+
+
+  {{className}} {{entity}} = const {{className}}(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+
+  test('Should call [{{classNamePlural}}Repository.add{{className}}] and return data', () async {
+    when(() => repository.add{{className}}(params))
+        .thenAnswer((invocation) async => Right({{entity}}));
+
+    final res = await usecase(params);
+
+    expect(res, equals(Right({{entity}})));
+    verify(() => repository.add{{className}}(params)).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+
+  test('Should call [{{classNamePlural}}Repository.add{{className}}] and return failure', () async {
+    when(() => repository.add{{className}}(params)).thenAnswer((invocation) async =>
+        const Left(ServerFailure(code: 500, message: "message")));
+
+    final res = await usecase(params);
+
+    expect(
+        res, equals(const Left(ServerFailure(code: 500, message: "message"))));
+    verify(() => repository.add{{className}}(params)).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+}

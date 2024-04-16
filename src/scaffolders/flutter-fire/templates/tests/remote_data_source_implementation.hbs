@@ -1,0 +1,154 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockRemoteDataService extends Mock implements RemoteDataService {}
+
+class MockFirebaseCloudFunctionService extends Mock
+    implements FirebaseCloudFunctionService {}
+
+void main() {
+  late {{classNamePlural}}RemoteDataSourceImplementation dataSource;
+  late RemoteDataService remoteDataService;
+  late FirebaseCloudFunctionService firebaseCloudFunctionService;
+
+  setUp(() {
+    remoteDataService = MockRemoteDataService();
+    firebaseCloudFunctionService = MockFirebaseCloudFunctionService();
+    dataSource = {{classNamePlural}}RemoteDataSourceImplementation(
+        firebaseCloudFunctionService: firebaseCloudFunctionService,
+        remoteDataService: remoteDataService);
+  });
+
+
+  {{className}}Model {{entity}} = {{className}}Model(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+  DataMap data = {{entity}}.toJson();
+  Add{{className}}Dto add{{className}}Dto = const Add{{className}}Dto(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+  UpdateDto update{{className}}Dto =
+      const UpdateDto(id: "id", data: {
+        {{#each variables}}"{{variable}}": {{#if @last}}{{else}},
+        {{/if}}{{/each}}
+      });
+
+  List<{{className}}Model> {{entityPlural}} = [{{entity}}];
+
+  const ServerException serverException =
+      ServerException(code: 500, message: "message");
+
+  group("get{{classNamePlural}}", () {
+    test(
+        "Should call [FirebaseCloudFunctionService.httpsCallable] and return data",
+        () async {
+      when(() =>
+              firebaseCloudFunctionService.httpsCallable(get{{classNamePlural}}FunctionName))
+          .thenAnswer(
+              (_) async => jsonEncode({"data": {{entityPlural}}.map((e) => e).toList()}));
+
+      final res = await dataSource.get{{classNamePlural}}();
+
+      expect(res, RemoteServiceResponse(data: {{entityPlural}}));
+      verify(() =>
+              firebaseCloudFunctionService.httpsCallable(get{{classNamePlural}}FunctionName))
+          .called(1);
+      verifyNoMoreInteractions(firebaseCloudFunctionService);
+    });
+
+    test(
+        "Should call [FirebaseCloudFunctionService.httpsCallable] and return failure",
+        () async {
+      when(() =>
+              firebaseCloudFunctionService.httpsCallable(get{{classNamePlural}}FunctionName))
+          .thenThrow(serverException);
+
+      final call = dataSource.get{{classNamePlural}};
+
+      expect(call(), throwsA(isA<ServerException>()));
+      verify(() =>
+              firebaseCloudFunctionService.httpsCallable(get{{classNamePlural}}FunctionName))
+          .called(1);
+      verifyNoMoreInteractions(firebaseCloudFunctionService);
+    });
+  });
+
+  group("add{{className}}", () {
+    test("Should call [RemoteDataService.post] and return data", () async {
+      when(() => remoteDataService.post(path, body: add{{className}}Dto.toJson()))
+          .thenAnswer((_) async => data);
+
+      final res = await dataSource.add{{className}}(add{{className}}Dto);
+
+      expect(res, {{entity}});
+      verify(() => remoteDataService.post(path, body: add{{className}}Dto.toJson()))
+          .called(1);
+      verifyNoMoreInteractions(remoteDataService);
+    });
+
+    test("Should call [RemoteDataService.post] and return failure", () async {
+      when(() => remoteDataService.post(path, body: add{{className}}Dto.toJson()))
+          .thenThrow(serverException);
+
+      final call = dataSource.add{{className}};
+
+      expect(call(add{{className}}Dto), throwsA(isA<ServerException>()));
+      verify(() => remoteDataService.post(path, body: add{{className}}Dto.toJson()))
+          .called(1);
+      verifyNoMoreInteractions(remoteDataService);
+    });
+  });
+
+  group("update{{className}}ById", () {
+    test("Should call [RemoteDataService.put] and return data", () async {
+      when(() => remoteDataService.put("$path/id", body: update{{className}}Dto.data))
+          .thenAnswer((_) async => data);
+
+      final res = await dataSource.update{{className}}ById(update{{className}}Dto);
+
+      expect(res, {{entity}});
+      verify(() => remoteDataService.put("$path/id", body: update{{className}}Dto.data))
+          .called(1);
+      verifyNoMoreInteractions(remoteDataService);
+    });
+
+    test("Should call [RemoteDataService.put] and return failure", () async {
+      when(() => remoteDataService.put("$path/id", body: update{{className}}Dto.data))
+          .thenThrow(serverException);
+
+      final call = dataSource.update{{className}}ById;
+
+      expect(call(update{{className}}Dto), throwsA(isA<ServerException>()));
+      verify(() => remoteDataService.put("$path/id", body: update{{className}}Dto.data))
+          .called(1);
+      verifyNoMoreInteractions(remoteDataService);
+    });
+  });
+
+  group("delete{{className}}ById", () {
+    test("Should call [RemoteDataService.delete]", () async {
+      when(() => remoteDataService.delete("$path/id"))
+          .thenAnswer((_) async => data);
+
+      await dataSource.delete{{className}}ById("id");
+
+      verify(() => remoteDataService.delete("$path/id")).called(1);
+      verifyNoMoreInteractions(remoteDataService);
+    });
+
+    test("Should call [RemoteDataService.post] and return failure", () {
+      when(() => remoteDataService.delete("$path/id"))
+          .thenThrow(serverException);
+
+      final call = dataSource.delete{{className}}ById;
+
+      expect(call("id"), throwsA(isA<ServerException>()));
+      verify(() => remoteDataService.delete("$path/id")).called(1);
+      verifyNoMoreInteractions(remoteDataService);
+    });
+  });
+}

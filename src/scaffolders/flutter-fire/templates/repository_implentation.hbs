@@ -1,3 +1,17 @@
+import 'package:dartz/dartz.dart';
+
+import '../../../../core/errors/exceptions.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/services/local_data_service.dart';
+import '../../../../core/services/network_info_service.dart';
+import '../../../../core/utils/typedef.dart';
+import '../../../../dto/add_{{entity}}_dto.dart';
+import '../../../../dto/update_dto.dart';
+import '../../domain/entities/{{entity}}.dart';
+import '../../domain/repositories/{{entityPlural}}_repository.dart';
+import '../data_sources/{{entityPlural}}_remote_data_source.dart';
+import '../models/{{entity}}_model.dart';
+
 class {{classNamePlural}}RepositoryImplementation extends {{classNamePlural}}Repository {
     final NetworkInfoService networkInfoService;
     final {{classNamePlural}}RemoteDataSource remoteDataSource;

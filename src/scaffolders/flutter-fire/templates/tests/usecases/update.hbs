@@ -1,0 +1,46 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '{{entityPlural}}_repository.mock.dart';
+
+void main() {
+  late Update{{className}}ById usecase;
+  late {{classNamePlural}}Repository repository;
+
+  setUp(() {
+    repository = Mock{{classNamePlural}}Repository();
+    usecase = Update{{className}}ById(repository);
+  });
+
+  UpdateDto dto = const UpdateDto(id: "id", data: {});
+
+  {{className}} {{entity}} = const {{className}}(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+
+  test('Should call [{{classNamePlural}}Repository.update{{className}}ById] and return data',
+      () async {
+    when(() => repository.update{{className}}ById(dto))
+        .thenAnswer((_) async => Right(role));
+
+    final res = await usecase(dto);
+
+    expect(res, Right(role));
+    verify(() => repository.update{{className}}ById(dto)).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+
+  test('Should call [{{classNamePlural}}Repository.update{{className}}ById] and return failure',
+      () async {
+    when(() => repository.update{{className}}ById(dto)).thenAnswer(
+        (_) async => const Left(ServerFailure(code: 500, message: "message")));
+
+    final res = await usecase(dto);
+
+    expect(res, const Left(ServerFailure(code: 500, message: "message")));
+    verify(() => repository.update{{className}}ById(dto)).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+}

@@ -1,0 +1,15 @@
+import '../../../../core/usecases/usecase_with_params.dart';
+import '../../../../core/utils/typedef.dart';
+import '../entities/{{entity}}.dart';
+import '../repositories/{{entityPlural}}_repository.dart';
+
+class Get{{className}}ById extends UsecaseWithParams<{{className}}, String> {
+    final {{classNamePlural}}Repository _repository;
+
+    const Get{{className}}ById(this._repository);
+
+    @override
+    ResultFuture<{{className}}> call(String id) {
+        return _repository.get{{className}}ById(id);
+    }
+}

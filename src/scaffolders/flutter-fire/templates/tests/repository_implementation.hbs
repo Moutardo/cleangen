@@ -1,0 +1,170 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class Mock{{classNamePlural}}RemoteDataSource extends Mock implements {{classNamePlural}}RemoteDataSource {}
+
+class MockNetworkInfoService extends Mock implements NetworkInfoService {}
+
+class MockLocalDataService extends Mock implements LocalDataService {}
+
+void main() {
+  late {{classNamePlural}}RepositoryImplementation repository;
+  late {{classNamePlural}}RemoteDataSource {{entityPlural}}RemoteDataSource;
+  late NetworkInfoService networkInfoService;
+  late LocalDataService localDataService;
+
+  setUp(() {
+    {{entityPlural}}RemoteDataSource = Mock{{classNamePlural}}RemoteDataSource();
+    networkInfoService = MockNetworkInfoService();
+    localDataService = MockLocalDataService();
+    repository = {{classNamePlural}}RepositoryImplementation(
+        remoteDataSource: {{entityPlural}}RemoteDataSource,
+        networkInfoService: networkInfoService,
+        localDataService: localDataService);
+  });
+
+  Add{{className}}Dto add{{className}}Dto = const Add{{className}}Dto(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+
+  UpdateDto update{{className}}Dto =
+      const UpdateDto(id: "id", data: {
+        {{#each variables}}"{{variable}}": {{#if @last}}{{else}},
+        {{/if}}{{/each}}
+      });
+
+  {{className}}Model {{entity}} = const {{className}}Model(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+
+  List<{{className}}Model> {{entityPlural}} = [{{entity}}];
+
+  var result = RemoteServiceResponse(data: {{entityPlural}});
+
+  group("Connected", () {
+    setUp(() {
+      when(networkInfoService.isConnected).thenAnswer((_) async => true);
+      when(() => localDataService.saveData(path, {"data": result.toJson()}))
+          .thenAnswer((_) async => true);
+    });
+    group("get{{classNamePlural}}", () {
+      test("Should call [{{classNamePlural}}RemoteDataSource.get{{classNamePlural}}] and return data",
+          () async {
+        when({{entityPlural}}RemoteDataSource.get{{classNamePlural}}).thenAnswer((_) async => result);
+
+        final res = await repository.get{{classNamePlural}}();
+
+        expect(res, Right(result));
+        verify(networkInfoService.isConnected).called(1);
+        verify({{entityPlural}}RemoteDataSource.get{{classNamePlural}}).called(1);
+        verify(() => localDataService.saveData(path, {"data": result.toJson()}))
+            .called(1);
+        verifyNoMoreInteractions(networkInfoService);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+        verifyNoMoreInteractions(localDataService);
+      });
+
+      test("Should call [{{classNamePlural}}RemoteDataSource.get{{classNamePlural}}] and return failure",
+          () async {
+        when({{entityPlural}}RemoteDataSource.get{{classNamePlural}})
+            .thenThrow(const ServerException(code: 403, message: "message"));
+
+        final res = await repository.get{{classNamePlural}}();
+
+        expect(res, const Left(ServerFailure(code: 403, message: "message")));
+        verify(networkInfoService.isConnected).called(1);
+        verify({{entityPlural}}RemoteDataSource.get{{classNamePlural}}).called(1);
+        verifyNoMoreInteractions(networkInfoService);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+        verifyNoMoreInteractions(localDataService);
+      });
+    });
+
+    group('add{{className}}', () {
+      test("Should call [{{classNamePlural}}RemoteDataSource.add{{className}}] and return {{entity}}",
+          () async {
+        when(() => {{entityPlural}}RemoteDataSource.add{{className}}(add{{className}}Dto))
+            .thenAnswer((invocation) async => {{entity}});
+
+        final res = await repository.add{{className}}(add{{className}}Dto);
+
+        expect(res, equals(Right({{entity}})));
+        verify(() => {{entityPlural}}RemoteDataSource.add{{className}}(add{{className}}Dto)).called(1);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+      });
+
+      test("Should call [{{classNamePlural}}RemoteDataSource.add{{className}}] and return failure",
+          () async {
+        when(() => {{entityPlural}}RemoteDataSource.add{{className}}(add{{className}}Dto))
+            .thenThrow(const ServerException(code: 500, message: "message"));
+
+        final res = await repository.add{{className}}(add{{className}}Dto);
+
+        expect(res,
+            equals(const Left(ServerFailure(code: 500, message: "message"))));
+        verify(() => {{entityPlural}}RemoteDataSource.add{{className}}(add{{className}}Dto)).called(1);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+      });
+    });
+
+    group("update{{className}}ById", () {
+      test("Should call [{{classNamePlural}}RemoteDataSource.update{{className}}ById] and return data",
+          () async {
+        when(() => {{entityPlural}}RemoteDataSource.update{{className}}ById(update{{className}}Dto))
+            .thenAnswer((_) async => {{entity}});
+
+        final res = await repository.update{{className}}ById(update{{className}}Dto);
+
+        expect(res, Right({{entity}}));
+        verify(() => {{entityPlural}}RemoteDataSource.update{{className}}ById(update{{className}}Dto))
+            .called(1);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+      });
+
+      test("Should call [{{classNamePlural}}RemoteDataSource.update{{classNamePlural}}] and return failure",
+          () async {
+        when(() => {{entityPlural}}RemoteDataSource.update{{className}}ById(update{{className}}Dto))
+            .thenThrow(const ServerException(code: 500, message: "message"));
+
+        final res = await repository.update{{className}}ById(update{{className}}Dto);
+
+        expect(res, const Left(ServerFailure(code: 500, message: "message")));
+        verify(() => {{entityPlural}}RemoteDataSource.update{{className}}ById(update{{className}}Dto))
+            .called(1);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+      });
+    });
+
+    group("delete{{className}}ById", () {
+      test("Should call [{{classNamePlural}}RemoteDataSource.delete{{className}}ById] and return data",
+          () async {
+        when(() => {{entityPlural}}RemoteDataSource.delete{{className}}ById("id"))
+            .thenAnswer((_) async => {{entity}});
+
+        final res = await repository.delete{{className}}ById("id");
+
+        expect(res, Right({{entity}}));
+        verify(() => {{entityPlural}}RemoteDataSource.delete{{className}}ById("id")).called(1);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+      });
+
+      test(
+          "Should call [{{classNamePlural}}RemoteDataSource.delete{{className}}ById] and return failure",
+          () async {
+        when(() => {{entityPlural}}RemoteDataSource.delete{{className}}ById("id"))
+            .thenThrow(const ServerException(code: 500, message: "message"));
+
+        final res = await repository.delete{{className}}ById("id");
+
+        expect(res, const Left(ServerFailure(code: 500, message: "message")));
+        verify(() => {{entityPlural}}RemoteDataSource.delete{{className}}ById("id")).called(1);
+        verifyNoMoreInteractions({{entityPlural}}RemoteDataSource);
+      });
+    });
+  });
+
+  group("Not connected", () {});
+}

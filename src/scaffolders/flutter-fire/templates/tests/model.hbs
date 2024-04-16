@@ -1,0 +1,30 @@
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  DataMap json = {
+    {{#each variables}}"{{variable}}": {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  };
+
+  const {{className}}Model {{entity}} = {{className}}Model(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+
+  test('Should be a subclass of [{{className}}] entity', () {
+    expect({{entity}}, isA<{{className}}>());
+  });
+
+  test('fromMap', () {
+    {{className}}Model res = {{className}}Model.fromJson(json);
+
+    expect(res, isA<{{className}}Model>());
+    expect(res, equals({{entity}}));
+  });
+
+  test('toJson', () {
+    DataMap res = {{entity}}.toJson();
+
+    expect(res, equals(json));
+  });
+}

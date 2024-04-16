@@ -85,7 +85,7 @@ export const generate: Action<Options, Data> = {
                 name: "templates",
                 question: "Select file types :",
                 type: "checkbox",
-                options: ["model", "repository", "repository implementation", "data source", "usecases", "bloc", "test"],
+                options: ["model", "repository", "repository implementation", "data source", "usecases", "bloc", "tests"],
             }
         },
         {
@@ -289,6 +289,79 @@ export const generate: Action<Options, Data> = {
                     dest: "{{directory}}/presentation/bloc",
                     destName: "{{entityPlural}}_state.dart"
                 }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("tests")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates/tests",
+                    srcName: "bloc.hbs",
+                    dest: "../../test/features/{{directory}}/presentation/bloc",
+                    destName: "{{entityPlural}}_bloc_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests/usecases",
+                    srcName: "repository.mock.hbs",
+                    dest: "../../test/features/{{directory}}/domain/usecases",
+                    destName: "{{entityPlural}}_repository.mock.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests/usecases",
+                    srcName: "add.hbs",
+                    dest: "../../test/features/{{directory}}/domain/usecases",
+                    destName: "add_{{entity}}_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests/usecases",
+                    srcName: "delete.hbs",
+                    dest: "../../test/features/{{directory}}/domain/usecases",
+                    destName: "delete_{{entity}}_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests/usecases",
+                    srcName: "gets.hbs",
+                    dest: "../../test/features/{{directory}}/domain/usecases",
+                    destName: "get_{{entityPlural}}_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests/usecases",
+                    srcName: "update.hbs",
+                    dest: "../../test/features/{{directory}}/domain/usecases",
+                    destName: "update_{{entity}}_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests",
+                    srcName: "model.hbs",
+                    dest: "../../test/features/{{directory}}/data/models",
+                    destName: "{{entity}}_model_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests",
+                    srcName: "repository_implementation.hbs",
+                    dest: "../../test/features/{{directory}}/data/repositories",
+                    destName: "{{entityPlural}}_repository_implementation_test.dart"
+                },
+                {
+                    type: "template",
+                    src: "templates/tests",
+                    srcName: "remote_data_source_implementation.hbs",
+                    dest: "../../test/features/{{directory}}/data/data_sources",
+                    destName: "{{entityPlural}}_remote_data_source_implementation_test.dart"
+                },
             ]
         },
     ],

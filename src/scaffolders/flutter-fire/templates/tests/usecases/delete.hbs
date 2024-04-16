@@ -1,0 +1,48 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '{{entityPlural}}_repository.mock.dart';
+
+void main() {
+  late Delete{{className}}ById usecase;
+  late {{classNamePlural}}Repository repository;
+
+  setUp(() {
+    repository = Mock{{classNamePlural}}Repository();
+    usecase = Delete{{className}}ById(repository);
+  });
+
+  String id = "id";
+
+  {{className}} {{entity}} = const {{className}}(
+    {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+    {{/if}}{{/each}}
+  );
+
+  test('Should call [{{classNamePlural}}Repository.delete{{className}}ById] and return data',
+      () async {
+    when(() => repository.delete{{className}}ById(any()))
+        .thenAnswer((invocation) async => Right({{entity}}));
+
+    final res = await usecase(id);
+
+    expect(res, equals(Right({{entity}})));
+    verify(() => repository.delete{{className}}ById(id)).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+
+  test('Should call [{{classNamePlural}}Repository.delete{{className}}ById] and return failure',
+      () async {
+    when(() => repository.delete{{className}}ById(any())).thenAnswer(
+        (invocation) async =>
+            const Left(ServerFailure(code: 500, message: "message")));
+
+    final res = await usecase(id);
+
+    expect(
+        res, equals(const Left(ServerFailure(code: 500, message: "message"))));
+    verify(() => repository.delete{{className}}ById(id)).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+}

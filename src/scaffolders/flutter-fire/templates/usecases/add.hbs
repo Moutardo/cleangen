@@ -1,3 +1,9 @@
+import '../../../../core/usecases/usecase_with_params.dart';
+import '../../../../core/utils/typedef.dart';
+import '../../../../dto/add_{{entity}}_dto.dart';
+import '../entities/{{entity}}.dart';
+import '../repositories/{{entityPlural}}_repository.dart';
+
 class Add{{className}} extends UsecaseWithParams<{{className}}, Add{{className}}Dto> {
     final {{classNamePlural}}Repository _repository;
 

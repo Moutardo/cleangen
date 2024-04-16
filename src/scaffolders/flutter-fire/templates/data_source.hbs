@@ -1,3 +1,13 @@
+import 'dart:convert';
+
+import '../../../../core/errors/exceptions.dart';
+import '../../../../core/services/firebase_cloud_function_service.dart';
+import '../../../../core/services/remote_data_service.dart';
+import '../../../../core/utils/typedef.dart';
+import '../../../../dto/add_{{entity}}_dto.dart';
+import '../../../../dto/update_dto.dart';
+import '../models/{{entity}}_model.dart';
+
 abstract class {{classNamePlural}}RemoteDataSource {
     Future<RemoteServiceResponse<List<{{className}}Model>>> get{{classNamePlural}}({RemoteServiceParams? remoteServiceParams});
     Future<{{className}}Model> get{{className}}ById(String id);

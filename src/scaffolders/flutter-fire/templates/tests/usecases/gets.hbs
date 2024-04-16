@@ -1,0 +1,46 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '{{entityPlural}}_repository.mock.dart';
+
+void main() {
+  late Get{{classNamePlural}} usecase;
+  late {{classNamePlural}}Repository repository;
+
+  setUp(() {
+    repository = Mock{{classNamePlural}}Repository();
+    usecase = Get{{classNamePlural}}(repository);
+  });
+
+  List<{{className}}> {{entityPlural}} = const [
+    {{className}}(
+        {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+        {{/if}}{{/each}}
+    )
+  ];
+
+  var result = RemoteServiceResponse(data: {{entityPlural}});
+
+  test('Should call [{{classNamePlural}}Repository.get{{classNamePlural}}] and return data', () async {
+    when(repository.get{{classNamePlural}}).thenAnswer((invocation) async => Right(result));
+
+    final res = await usecase();
+
+    expect(res, equals(Right(result)));
+    verify(() => repository.get{{classNamePlural}}()).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+
+  test('Should call [{{classNamePlural}}Repository.get{{classNamePlural}}] and return failure', () async {
+    when(repository.get{{classNamePlural}}).thenAnswer((invocation) async =>
+        const Left(ServerFailure(code: 500, message: "message")));
+
+    final res = await usecase();
+
+    expect(
+        res, equals(const Left(ServerFailure(code: 500, message: "message"))));
+    verify(() => repository.get{{classNamePlural}}()).called(1);
+    verifyNoMoreInteractions(repository);
+  });
+}

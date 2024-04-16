@@ -1,3 +1,8 @@
+import '../../../../core/utils/typedef.dart';
+import '../../../../dto/add_{{entity}}_dto.dart';
+import '../../../../dto/update_dto.dart';
+import '../entities/{{entity}}.dart';
+
 abstract class {{classNamePlural}}Repository {
     ResultFuture<RemoteServiceResponse<List<{{className}}>>> get{{classNamePlural}}({RemoteServiceParams? remoteServiceParams});
     ResultFuture<{{className}}> get{{className}}ById(String id);

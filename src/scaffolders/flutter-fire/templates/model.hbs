@@ -1,3 +1,6 @@
+import '../../../../core/utils/typedef.dart';
+import '../../domain/entities/{{entity}}.dart';
+
 class {{className}}Model extends {{className}} {
 {{#each variables}}
     final {{type}}{{#if optional}}?{{/if}} {{variable}};

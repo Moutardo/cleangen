@@ -1,3 +1,9 @@
+import '../../../../core/usecases/usecase_with_params.dart';
+import '../../../../core/utils/typedef.dart';
+import '../../../../dto/update_dto.dart';
+import '../entities/{{entity}}.dart';
+import '../repositories/{{entityPlural}}_repository.dart';
+
 class Update{{className}}ById extends UsecaseWithParams<{{className}}, UpdateDto> {
     final {{classNamePlural}}Repository _repository;
 
