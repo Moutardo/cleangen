@@ -237,9 +237,9 @@ export const generate: Action<Options, Data> = {
                 {
                     type: "template",
                     src: "templates",
-                    srcName: "repository_implentation.hbs",
+                    srcName: "repository_implementation.hbs",
                     dest: "{{directory}}/data/repositories",
-                    destName: "{{entityPlural}}_repository_implentation.dart"
+                    destName: "{{entityPlural}}_repository_implementation.dart"
                 }
             ]
         },

@@ -1,93 +1,101 @@
 part of '{{entityPlural}}_bloc.dart';
 
-abstract class {{ClassNamePlural}}State extends BaseState {
-  const {{ClassNamePlural}}State();
+abstract class {{classNamePlural}}State extends BaseState {
+  const {{classNamePlural}}State();
 
   @override
   List<Object> get props => [];
 }
 
-class {{ClassNamePlural}}InitialState extends {{ClassNamePlural}}State {}
+class {{classNamePlural}}InitialState extends {{classNamePlural}}State {}
 
 // loading
-class {{ClassNamePlural}}LoadingState extends {{ClassNamePlural}}State {}
+class {{classNamePlural}}LoadingState extends {{classNamePlural}}State {}
 
-class {{ClassNamePlural}}LoadedState extends {{ClassNamePlural}}State {
-  final RemoteServiceResponse<List<{{ClassName}}>> {{entityPlural}};
+class {{classNamePlural}}LoadedState extends {{classNamePlural}}State {
+  final RemoteServiceResponse<List<{{className}}>> {{entityPlural}};
 
-  const {{ClassNamePlural}}LoadedState({required this.{{entityPlural}}});
+  const {{classNamePlural}}LoadedState({
+    required this.{{entityPlural}}
+  });
 
   @override
-  List<Object> get props => [{{classNamePlural}}];
+  List<Object> get props => [{{entityPlural}}];
 }
 
-class {{ClassNamePlural}}LoadingFailState extends {{ClassNamePlural}}State {
+class {{classNamePlural}}LoadingFailState extends {{classNamePlural}}State {
   final String message;
 
-  const {{ClassNamePlural}}LoadingFailState({required this.message});
+  const {{classNamePlural}}LoadingFailState({required this.message});
 
   @override
   List<Object> get props => [message];
 }
 
 // adding
-class {{ClassName}}AddingState extends {{ClassNamePlural}}State {}
+class {{className}}AddingState extends {{classNamePlural}}State {}
 
-class {{ClassName}}AddedState extends {{ClassNamePlural}}State {
-  final {{ClassName}} {{entity}};
+class {{className}}AddedState extends {{classNamePlural}}State {
+  final {{className}} {{entity}};
 
-  const {{ClassName}}AddedState({required this.{{entity}}});
+  const {{className}}AddedState({
+    required this.{{entity}}
+  });
 
   @override
   List<Object> get props => [{{entity}}];
 }
 
-class {{ClassName}}AddingFailState extends {{ClassNamePlural}}State {
+class {{className}}AddingFailState extends {{classNamePlural}}State {
   final String message;
 
-  const {{ClassName}}AddingFailState({required this.message});
+  const {{className}}AddingFailState({required this.message});
 
   @override
   List<Object> get props => [message];
 }
 
 // updating
-class {{ClassName}}UpdatingByIdState extends {{ClassNamePlural}}State {}
+class {{className}}UpdatingByIdState extends {{classNamePlural}}State {}
 
-class {{ClassName}}UpdatedByIdState extends {{ClassNamePlural}}State {
-  final {{ClassName}} {{entity}};
+class {{className}}UpdatedByIdState extends {{classNamePlural}}State {
+  final {{className}} {{entity}};
 
-  const {{ClassName}}UpdatedByIdState({required this.{{entity}}});
+  const {{className}}UpdatedByIdState({
+    required this.{{entity}}
+  });
 
   @override
   List<Object> get props => [{{entity}}];
 }
 
-class {{ClassName}}UpdatingByIdFailState extends {{ClassNamePlural}}State {
+class {{className}}UpdatingByIdFailState extends {{classNamePlural}}State {
   final String message;
 
-  const {{ClassName}}UpdatingByIdFailState({required this.message});
+  const {{className}}UpdatingByIdFailState({required this.message});
 
   @override
   List<Object> get props => [message];
 }
 
 // deleting
-class {{ClassName}}DeletingByIdState extends {{ClassNamePlural}}State {}
+class {{className}}DeletingByIdState extends {{classNamePlural}}State {}
 
-class {{ClassName}}DeletedByIdState extends {{ClassNamePlural}}State {
-  final {{ClassName}} {{entity}};
+class {{className}}DeletedByIdState extends {{classNamePlural}}State {
+  final {{className}} {{entity}};
 
-  const {{ClassName}}DeletedByIdState({required this.{{entity}}});
+  const {{className}}DeletedByIdState({
+    required this.{{entity}}
+  });
 
   @override
   List<Object> get props => [{{entity}}];
 }
 
-class {{ClassName}}DeletingByIdFailState extends {{ClassNamePlural}}State {
+class {{className}}DeletingByIdFailState extends {{classNamePlural}}State {
   final String message;
 
-  const {{ClassName}}DeletingByIdFailState({required this.message});
+  const {{className}}DeletingByIdFailState({required this.message});
 
   @override
   List<Object> get props => [message];

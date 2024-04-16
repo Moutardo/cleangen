@@ -1,40 +1,40 @@
 part of '{{entityPlural}}_bloc.dart';
 
-abstract class {{ClassNamePlural}}Event extends BaseEvent {
-  const {{ClassNamePlural}}Event();
+abstract class {{classNamePlural}}Event extends BaseEvent {
+  const {{classNamePlural}}Event();
 
   @override
   List<Object> get props => [];
 }
 
-class Get{{ClassNamePlural}}Event extends {{ClassNamePlural}}Event {
+class Get{{classNamePlural}}Event extends {{classNamePlural}}Event {
   final RemoteServiceParams? remoteServiceParams;
 
-  const Get{{ClassNamePlural}}Event({this.remoteServiceParams});
+  const Get{{classNamePlural}}Event({this.remoteServiceParams});
 }
 
-class Add{{ClassName}}Event extends {{ClassNamePlural}}Event {
-  final Add{{ClassName}}Dto dto;
+class Add{{className}}Event extends {{classNamePlural}}Event {
+  final Add{{className}}Dto dto;
 
-  const Add{{ClassName}}Event(this.dto);
+  const Add{{className}}Event(this.dto);
 
   @override
   List<Object> get props => [dto];
 }
 
-class Update{{ClassName}}ByIdEvent extends {{ClassNamePlural}}Event {
+class Update{{className}}ByIdEvent extends {{classNamePlural}}Event {
   final UpdateDto dto;
 
-  const Update{{ClassName}}ByIdEvent(this.dto);
+  const Update{{className}}ByIdEvent(this.dto);
 
   @override
   List<Object> get props => [dto];
 }
 
-class Delete{{ClassName}}ByIdEvent extends {{ClassNamePlural}}Event {
+class Delete{{className}}ByIdEvent extends {{classNamePlural}}Event {
   final String id;
 
-  const Delete{{ClassName}}ByIdEvent(this.id);
+  const Delete{{className}}ByIdEvent(this.id);
 
   @override
   List<Object> get props => [id];

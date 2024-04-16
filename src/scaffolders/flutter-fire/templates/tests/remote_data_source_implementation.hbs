@@ -22,7 +22,7 @@ void main() {
   });
 
 
-  {{className}}Model {{entity}} = {{className}}Model(
+  {{className}}Model {{entity}} = const {{className}}Model(
     {{#each variables}}{{variable}}: {{#if @last}}{{else}},
     {{/if}}{{/each}}
   );
