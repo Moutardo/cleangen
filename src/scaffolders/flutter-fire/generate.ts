@@ -152,7 +152,7 @@ export const generate: Action<Options, Data> = {
                             src: "templates/usecases",
                             srcName: "get.hbs",
                             dest: "{{directory}}/domain/usecases",
-                            destName: "get_{{entity}}.dart"
+                            destName: "get_{{entity}}_by_id.dart"
                         }
                     ]
                 },
@@ -186,7 +186,7 @@ export const generate: Action<Options, Data> = {
                             src: "templates/usecases",
                             srcName: "update.hbs",
                             dest: "{{directory}}/domain/usecases",
-                            destName: "update_{{entity}}.dart"
+                            destName: "update_{{entity}}_by_id.dart"
                         }
                     ]
                 },
@@ -203,7 +203,7 @@ export const generate: Action<Options, Data> = {
                             src: "templates/usecases",
                             srcName: "delete.hbs",
                             dest: "{{directory}}/domain/usecases",
-                            destName: "delete_{{entity}}.dart"
+                            destName: "delete_{{entity}}_by_id.dart"
                         }
                     ]
                 }

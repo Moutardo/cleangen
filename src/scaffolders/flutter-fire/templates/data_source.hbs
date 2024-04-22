@@ -43,7 +43,7 @@ class {{classNamePlural}}RemoteDataSourceImplementation implements {{classNamePl
     @override
     Future<{{className}}Model> get{{className}}ById(String id) async {
         try {
-            final res = await remoteDataService.get("path/id");
+            final res = await remoteDataService.get("$path/id");
             return {{className}}Model.fromJson(res);
         } catch (e) {
             throw const ServerException(code: 500, message: "Erreur de recuperation d");
@@ -61,7 +61,7 @@ class {{classNamePlural}}RemoteDataSourceImplementation implements {{classNamePl
     @override
     Future<{{className}}Model> update{{className}}ById(UpdateDto dto) async {
         try {
-            final res = await remoteDataService.put("path/\{dto.id}", body: dto.data);
+            final res = await remoteDataService.put("$path/${dto.id}", body: dto.data);
             return {{className}}Model.fromJson(res);
         } catch (e) {
             throw const ServerException(code: 500, message: "Erreur de mise a jour d");
@@ -70,7 +70,7 @@ class {{classNamePlural}}RemoteDataSourceImplementation implements {{classNamePl
     @override
     Future<{{className}}Model> delete{{className}}ById(String id) async {
         try {
-            final res = await remoteDataService.delete("path/id");
+            final res = await remoteDataService.delete("$path/$id");
             return {{className}}Model.fromJson(res);
         } catch (e) {
             throw const ServerException(code: 500, message: "Erreur de suppression d");

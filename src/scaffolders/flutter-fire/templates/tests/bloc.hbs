@@ -13,21 +13,21 @@ class MockDelete{{className}} extends Mock implements Delete{{className}}ById {}
 
 void main() {
     late {{classNamePlural}}Bloc bloc;
-    late MockGet{{classNamePlural}} mockGet{{classNamePlural}};
-    late MockAdd{{className}} mockAdd{{className}};
-    late MockUpdate{{className}} mockUpdate{{className}};
-    late MockDelete{{className}} mockDelete{{className}};
+    late MockGet{{classNamePlural}} get{{classNamePlural}};
+    late MockAdd{{className}} add{{className}};
+    late MockUpdate{{className}} update{{className}}ById;
+    late MockDelete{{className}} delete{{className}}ById;
 
     setUp(() {
-        mockGet{{classNamePlural}} = MockGet{{classNamePlural}}();
-        mockAdd{{className}} = MockAdd{{className}}();
-        mockUpdate{{className}} = MockUpdate{{className}}();
-        mockDelete{{className}} = MockDelete{{className}}();
+        get{{classNamePlural}} = MockGet{{classNamePlural}}();
+        add{{className}} = MockAdd{{className}}();
+        update{{className}}ById = MockUpdate{{className}}();
+        delete{{className}}ById = MockDelete{{className}}();
         bloc = {{classNamePlural}}Bloc(
-            get{{classNamePlural}}: mockGet{{classNamePlural}},
-            add{{className}}: mockAdd{{className}},
-            update{{className}}ById: mockUpdate{{className}},
-            delete{{className}}ById: mockDelete{{className}});
+            get{{classNamePlural}}: get{{classNamePlural}},
+            add{{className}}: add{{className}},
+            update{{className}}ById: update{{className}}ById,
+            delete{{className}}ById: delete{{className}}ById);
     });
 
     test("Should test the init state", () {
@@ -40,29 +40,31 @@ void main() {
     );
 
     Add{{className}}Dto add{{className}}Dto = const Add{{className}}Dto(
+        {{#each variables}}{{variable}}: {{#if @last}}{{else}},
+        {{/if}}{{/each}}
     );
 
     UpdateDto update{{className}}Dto = const UpdateDto(id: "id", data: {});
 
     var res = RemoteServiceResponse(data: [{{entity}}]);
 
-    group("Get{{classNamePlural}}", () {
-    blocTest("Should call [Get{{classNamePlural}}] and return right data",
+    group("get{{classNamePlural}}", () {
+    blocTest("Should call [get{{classNamePlural}}] and return right data",
         build: () => bloc,
         act: (bloc) {
-            when(mockGet{{classNamePlural}}.call).thenAnswer((_) async => Right(res));
+            when(get{{classNamePlural}}.call).thenAnswer((_) async => Right(res));
             bloc.add(const Get{{classNamePlural}}Event());
         },
         expect: () => [isA<{{classNamePlural}}LoadingState>(), {{classNamePlural}}LoadedState({{entityPlural}}: res)],
         verify: (bloc) {
-            verify(mockGet{{classNamePlural}}.call).called(1);
-            verifyNoMoreInteractions(mockGet{{classNamePlural}});
+            verify(get{{classNamePlural}}.call).called(1);
+            verifyNoMoreInteractions(get{{classNamePlural}});
         });
 
-    blocTest("Should call [Get{{classNamePlural}}] and return failure",
+    blocTest("Should call [get{{classNamePlural}}] and return failure",
         build: () => bloc,
         act: (bloc) {
-            when(mockGet{{classNamePlural}}.call).thenAnswer((_) async =>
+            when(get{{classNamePlural}}.call).thenAnswer((_) async =>
                 const Left(ServerFailure(code: 500, message: "message")));
             bloc.add(const Get{{classNamePlural}}Event());
         },
@@ -71,29 +73,29 @@ void main() {
                 isA<{{classNamePlural}}LoadingFailState>(),
             ],
         verify: (bloc) {
-            verify(mockGet{{classNamePlural}}.call).called(1);
-            verifyNoMoreInteractions(mockGet{{classNamePlural}});
+            verify(get{{classNamePlural}}.call).called(1);
+            verifyNoMoreInteractions(get{{classNamePlural}});
         });
     });
 
-group("Add{{className}}", () {
-    blocTest("Should call [Add{{className}}] and return right data",
+group("add{{className}}", () {
+    blocTest("Should call [add{{className}}] and return right data",
         build: () => bloc,
         act: (bloc) {
-            when(() => mockAdd{{className}}.call(add{{className}}Dto))
+            when(() => add{{className}}.call(add{{className}}Dto))
                 .thenAnswer((_) async => Right({{entity}}));
             bloc.add(Add{{className}}Event(add{{className}}Dto));
         },
         expect: () => [isA<{{className}}AddingState>(), {{className}}AddedState({{entity}}: {{entity}})],
         verify: (bloc) {
-            verify(() => mockAdd{{className}}.call(add{{className}}Dto)).called(1);
-            verifyNoMoreInteractions(mockAdd{{className}});
+            verify(() => add{{className}}.call(add{{className}}Dto)).called(1);
+            verifyNoMoreInteractions(add{{className}});
         });
 
-    blocTest("Should call [Add{{className}}] and return failure",
+    blocTest("Should call [add{{className}}] and return failure",
         build: () => bloc,
         act: (bloc) {
-            when(() => mockAdd{{className}}.call(add{{className}}Dto)).thenAnswer((_) async =>
+            when(() => add{{className}}.call(add{{className}}Dto)).thenAnswer((_) async =>
                 const Left(ServerFailure(code: 500, message: "message")));
             bloc.add(Add{{className}}Event(add{{className}}Dto));
         },
@@ -102,29 +104,29 @@ group("Add{{className}}", () {
                 isA<{{className}}AddingFailState>(),
             ],
         verify: (bloc) {
-            verify(() => mockAdd{{className}}.call(add{{className}}Dto)).called(1);
-            verifyNoMoreInteractions(mockAdd{{className}});
+            verify(() => add{{className}}.call(add{{className}}Dto)).called(1);
+            verifyNoMoreInteractions(add{{className}});
         });
     });
 
-group("Update{{className}}", () {
-    blocTest("Should call [Update{{className}}] and return right data",
+group("update{{className}}ById", () {
+    blocTest("Should call [update{{className}}ById] and return right data",
         build: () => bloc,
         act: (bloc) {
-            when(() => mockUpdate{{className}}.call(update{{className}}Dto))
+            when(() => update{{className}}ById.call(update{{className}}Dto))
                 .thenAnswer((_) async => Right({{entity}}));
             bloc.add(Update{{className}}ByIdEvent(update{{className}}Dto));
         },
         expect: () => [isA<{{className}}UpdatingByIdState>(), {{className}}UpdatedByIdState({{entity}}: {{entity}})],
         verify: (bloc) {
-            verify(() => mockUpdate{{className}}.call(update{{className}}Dto)).called(1);
-            verifyNoMoreInteractions(mockUpdate{{className}});
+            verify(() => update{{className}}ById.call(update{{className}}Dto)).called(1);
+            verifyNoMoreInteractions(update{{className}}ById);
         });
 
-    blocTest("Should call [Update{{className}}] and return failure",
+    blocTest("Should call [update{{className}}ById] and return failure",
         build: () => bloc,
         act: (bloc) {
-            when(() => mockUpdate{{className}}.call(update{{className}}Dto)).thenAnswer((_) async =>
+            when(() => update{{className}}ById.call(update{{className}}Dto)).thenAnswer((_) async =>
                 const Left(ServerFailure(code: 500, message: "message")));
             bloc.add(Update{{className}}ByIdEvent(update{{className}}Dto));
         },
@@ -133,36 +135,36 @@ group("Update{{className}}", () {
                 isA<{{className}}UpdatingByIdFailState>(),
             ],
         verify: (bloc) {
-            verify(() => mockUpdate{{className}}.call(update{{className}}Dto)).called(1);
-            verifyNoMoreInteractions(mockUpdate{{className}});
+            verify(() => update{{className}}ById.call(update{{className}}Dto)).called(1);
+            verifyNoMoreInteractions(update{{className}}ById);
         });
     });
 
-    group("Delete{{className}}", () {
-    blocTest("Should call [Delete{{className}}] and return right data",
+    group("delete{{className}}ById", () {
+    blocTest("Should call [delete{{className}}ById] and return right data",
         build: () => bloc,
         act: (bloc) {
-            when(() => mockDelete{{className}}.call("id"))
+            when(() => delete{{className}}ById.call("id"))
                 .thenAnswer((_) async => Right({{entity}}));
             bloc.add(const Delete{{className}}ByIdEvent("id"));
         },
         expect: () => [isA<{{className}}DeletingByIdState>(), {{className}}DeletedByIdState({{entity}}: {{entity}})],
         verify: (bloc) {
-            verify(() => mockDelete{{className}}.call("id")).called(1);
-            verifyNoMoreInteractions(mockDelete{{className}});
+            verify(() => delete{{className}}ById.call("id")).called(1);
+            verifyNoMoreInteractions(delete{{className}}ById);
         });
 
-        blocTest("Should call [Delete{{className}}] and return failure",
+        blocTest("Should call [delete{{className}}ById] and return failure",
         build: () => bloc,
         act: (bloc) {
-            when(() => mockDelete{{className}}.call("id"))
+            when(() => delete{{className}}ById.call("id"))
                 .thenAnswer((_) async => const Left(ServerFailure(code: 500, message: "message")));
             bloc.add(const Delete{{className}}ByIdEvent("id"));
         },
         expect: () => [isA<{{className}}DeletingByIdState>(), isA<{{className}}DeletingByIdFailState>()],
         verify: (bloc) {
-            verify(() => mockDelete{{className}}.call("id")).called(1);
-            verifyNoMoreInteractions(mockDelete{{className}});
+            verify(() => delete{{className}}ById.call("id")).called(1);
+            verifyNoMoreInteractions(delete{{className}}ById);
         });
     });
 }
