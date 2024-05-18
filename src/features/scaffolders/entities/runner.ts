@@ -4,19 +4,34 @@ import { ToolsService } from "../../tools/services/tools_service";
 type ReadFileRunner<D> = {
     subType: "readFile" | "readTemplate",
     src: string,
+    name: string,
     toDataKey: keyof D
 };
 
 type SaveFileRunner<D> = {
     subType: "save",
     dest: string,
+    name: string,
     fromDataKey: keyof D
+};
+
+type CopyFileRunner = {
+    subType: "copyFile",
+    src: string,
+    dest: string,
+    srcName: string,
+    destName: string
+};
+
+type CopyDirRunner = {
+    subType: "copyDir",
+    src: string,
+    dest: string,
 };
 
 type FileRunner<D> = {
     type: "file",
-    name: string,
-} & (ReadFileRunner<D> | SaveFileRunner<D>);
+} & (ReadFileRunner<D> | SaveFileRunner<D> | CopyFileRunner | CopyDirRunner);
 
 type TemplageRunner = {
     type: "template",
@@ -65,6 +80,16 @@ const fileRunner = async (runner: FileRunner<any>, { options, data, tools }: { t
         const dest = await tools.buildTemplate(runner.dest, { ...options, ...data });
         const name = await tools.buildTemplate(runner.name, { ...options, ...data });
         tools.saveTemplate(dest, name, data[runner.fromDataKey]);
+        return data;
+    } else if (runner.subType == "copyFile") {
+        const src = await tools.buildTemplate(`${runner.src}/${runner.srcName}`, { ...options, ...data });
+        const dest = await tools.buildTemplate(`${runner.dest}/${runner.destName}`, { ...options, ...data });
+        tools.copyFileEntry(src, dest);
+        return data;
+    } else if (runner.subType == "copyDir") {
+        const src = await tools.buildTemplate(runner.src, { ...options, ...data });
+        const dest = await tools.buildTemplate(runner.dest, { ...options, ...data });
+        tools.copyDirEntry(src, dest)
         return data;
     }
     return data;

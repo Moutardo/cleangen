@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync } from "fs";
 import { singleton } from "tsyringe";
 
 export interface FilesService {
@@ -10,6 +10,8 @@ export interface FilesService {
     addFileEntry(path: string, content: string): void;
     addDirEntry(path: string): string | undefined;
     deleteFileEntry(path: string): void;
+    copyFileEntry(src: string, dest: string): void;
+    copyDirEntry(src: string, dest: string): void;
 }
 
 @singleton()
@@ -51,5 +53,11 @@ export class FilesServiceFSImplementation implements FilesService {
     }
     deleteFileEntry(path: string): void {
         return rmSync(path);
+    }
+    copyFileEntry(src: string, dest: string): void {
+        return copyFileSync(src, dest);
+    }
+    copyDirEntry(src: string, dest: string): void {
+        return cpSync(src, dest, { recursive: true });
     }
 }

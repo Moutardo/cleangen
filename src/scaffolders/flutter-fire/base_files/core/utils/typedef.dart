@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
 
 import '../errors/failures.dart';
 
@@ -8,15 +9,15 @@ typedef ResultFutureVoid = ResultFuture<void>;
 
 typedef DataMap = Map<String, dynamic>;
 
-class RemoteServiceResponse<Type> {
-  Type data;
-  int? total;
-  int? pages;
-  int? page;
-  int? perPage;
-  String? message;
+class RemoteServiceResponse<Type> extends Equatable {
+  final Type data;
+  final int? total;
+  final int? pages;
+  final int? page;
+  final int? perPage;
+  final String? message;
 
-  RemoteServiceResponse(
+  const RemoteServiceResponse(
       {required this.data,
       this.total,
       this.pages,
@@ -42,6 +43,9 @@ class RemoteServiceResponse<Type> {
         "perPage": perPage,
         "message": message,
       };
+
+  @override
+  List<Object?> get props => [data, total, page, pages, perPage, message];
 }
 
 class RemoteServiceParams {

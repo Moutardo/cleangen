@@ -10,6 +10,9 @@ export interface ToolsService {
     scaffolderName: string;
     basePath: string;
 
+    buildPath(paths: string[]): string;
+    copyFileEntry(src: string, dest: string): void;
+    copyDirEntry(src: string, dest: string): void;
     getTemplate(path: string, templateName: string): string;
     getFile(path: string, templateName: string): string;
     buildTemplate(template: string, data: any): Promise<string>;
@@ -34,6 +37,15 @@ export class ToolsServiceImplementation implements ToolsService {
         this.basePath = this.pathService.buildPath([__dirname, "..", "..", "..", "..", "src", "scaffolders", scaffolderName]);
     }
 
+    buildPath(paths: string[]): string {
+        return this.pathService.buildPath(paths);
+    }
+    copyFileEntry(src: string, dest: string): void {
+        return this.filesService.copyFileEntry(src, dest);
+    }
+    copyDirEntry(src: string, dest: string): void {
+        return this.filesService.copyDirEntry(src, dest);
+    }
     getTemplate(path: string, templateName: string): string {
         const fullPath = this.pathService.buildPath([this.basePath, path, templateName]);
         if (this.filesService.fileEntryExist(fullPath)) {
