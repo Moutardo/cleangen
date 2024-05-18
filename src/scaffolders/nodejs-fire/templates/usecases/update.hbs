@@ -1,0 +1,19 @@
+import { singleton, inject } from "tsyringe";
+import { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import { ResultFuture, ApiResponse } from "../../../../core/utils/typedef";
+import { UpdateDto } from "../../../../dto/update_dto";
+import { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+import { {{className}} } from "../entities/{{entity}}";
+
+@singleton()
+export class UpdateBookingById implements UsecaseWithParams<{{className}}, UpdateDto<Partial<{{className}}>>> {
+    private repsitory: {{classNamePlural}}Repository;
+
+    constructor(@inject("{{classNamePlural}}Repository") repsitory: {{classNamePlural}}Repository) {
+        this.repsitory = repsitory;
+    }
+
+    async call(dto: UpdateDto<Partial<{{className}}>>): ResultFuture<ApiResponse<{{className}}>> {
+        return await this.repsitory.updateBookingById(dto);
+    }
+}

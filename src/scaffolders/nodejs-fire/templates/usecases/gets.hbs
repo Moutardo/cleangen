@@ -1,0 +1,18 @@
+import { singleton, inject } from "tsyringe";
+import { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import { ApiParams, ResultFuture, ApiResponse } from "../../../../core/utils/typedef";
+import { {{className}} } from "../entities/{{entity}}";
+import { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+
+@singleton()
+export class Get{{classNamePlural}} implements UsecaseWithParams<{{className}}[], ApiParams | undefined> {
+    private repsitory: {{classNamePlural}}Repository;
+
+    constructor(@inject("{{classNamePlural}}Repository") repsitory: {{classNamePlural}}Repository) {
+        this.repsitory = repsitory;
+    }
+
+    async call(params?: ApiParams): ResultFuture<ApiResponse<{{className}}[]>> {
+        return await this.repsitory.get{{classNamePlural}}(params);
+    }
+}

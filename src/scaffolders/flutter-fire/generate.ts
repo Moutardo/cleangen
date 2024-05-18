@@ -92,6 +92,23 @@ export const generate: Action<Options, Data> = {
             type: "checker",
             check({ options }) {
                 let canRun = false;
+                if (options.templates.includes("model")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "model.hbs",
+                    dest: "{{directory}}/data/models",
+                    destName: "{{entity}}_model.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
                 if (options.templates.includes("repository")) canRun = true;
                 return canRun;
             },
@@ -102,6 +119,40 @@ export const generate: Action<Options, Data> = {
                     srcName: "repository.hbs",
                     dest: "{{directory}}/domain/repositories",
                     destName: "{{entityPlural}}_repository.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("repository implementation")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "repository_implementation.hbs",
+                    dest: "{{directory}}/data/repositories",
+                    destName: "{{entityPlural}}_repository_implementation.dart"
+                }
+            ]
+        },
+        {
+            type: "checker",
+            check({ options }) {
+                let canRun = false;
+                if (options.templates.includes("data source")) canRun = true;
+                return canRun;
+            },
+            runners: [
+                {
+                    type: "template",
+                    src: "templates",
+                    srcName: "data_source.hbs",
+                    dest: "{{directory}}/data/data_sources",
+                    destName: "{{entityPlural}}_remote_data_source.dart"
                 }
             ]
         },
@@ -206,57 +257,6 @@ export const generate: Action<Options, Data> = {
                             destName: "delete_{{entity}}_by_id.dart"
                         }
                     ]
-                }
-            ]
-        },
-        {
-            type: "checker",
-            check({ options }) {
-                let canRun = false;
-                if (options.templates.includes("model")) canRun = true;
-                return canRun;
-            },
-            runners: [
-                {
-                    type: "template",
-                    src: "templates",
-                    srcName: "model.hbs",
-                    dest: "{{directory}}/data/models",
-                    destName: "{{entity}}_model.dart"
-                }
-            ]
-        },
-        {
-            type: "checker",
-            check({ options }) {
-                let canRun = false;
-                if (options.templates.includes("repository implementation")) canRun = true;
-                return canRun;
-            },
-            runners: [
-                {
-                    type: "template",
-                    src: "templates",
-                    srcName: "repository_implementation.hbs",
-                    dest: "{{directory}}/data/repositories",
-                    destName: "{{entityPlural}}_repository_implementation.dart"
-                }
-            ]
-        },
-        {
-            type: "checker",
-            check({ options }) {
-                let canRun = false;
-                if (options.templates.includes("data source")) canRun = true;
-                return canRun;
-            },
-            runners: [
-                {
-                    type: "template",
-                    src: "templates",
-                    srcName: "data_source.hbs",
-                    dest: "{{directory}}/data/data_sources",
-                    destName: "{{entityPlural}}_remote_data_source.dart"
                 }
             ]
         },

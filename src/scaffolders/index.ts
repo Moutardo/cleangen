@@ -35,7 +35,7 @@ export async function registerScaffolders(program: Command) {
         const subCommands: Command[] = scaffolder.actions.map(action => {
             const subCommand = new Command(action.command).description(action.description);
 
-            const options: Option[] = action.options.map(option => new Option(`-${option.shotForm}, --${option.logForm as string} ${option.type == "string" ? `<${option.logForm as string}>` : ''}`, option.description));
+            const options: Option[] = action.options?.map(option => new Option(`-${option.shotForm}, --${option.logForm as string} ${option.type == "string" ? `<${option.logForm as string}>` : ''}`, option.description)) ?? [];
 
             options.forEach(option => subCommand.addOption(option));
 

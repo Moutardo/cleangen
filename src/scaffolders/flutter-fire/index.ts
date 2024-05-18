@@ -4,7 +4,7 @@ import { init } from "./init";
 
 export const entry: Scaffolder = {
     name: "flutter fire",
-    description: "Flutter Fire",
+    description: "Flutter Fire clean CLI",
     actions: [
         generate,
         init

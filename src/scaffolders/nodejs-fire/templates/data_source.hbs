@@ -1,0 +1,72 @@
+import { Firestore } from "firebase-admin/firestore";
+import { injectable, inject } from "tsyringe";
+import { ServiceError } from "../../../../core/errors/errors";
+import { ApiParams, ApiResponse } from "../../../../core/utils/typedef";
+import { UpdateDto } from "../../../../dto/update_dto";
+import { {{className}}Model } from "../models/{{entity}}_model";
+
+export interface {{classNamePlural}}DataSource {
+    get{{classNamePlural}}(params?: ApiParams): Promise<ApiResponse<{{className}}Model[]>>;
+    get{{className}}ById(id: string): Promise<ApiResponse<{{className}}Model | null>>;
+    update{{className}}ById(dto: UpdateDto<Partial<{{className}}Model>>): Promise<ApiResponse<{{className}}Model>>;
+    delete{{className}}ById(id: string): Promise<ApiResponse<{{className}}Model>>;
+}
+
+const path = "{{entityPlural}}";
+
+@injectable()
+export class {{classNamePlural}}DataSourceImplementation implements {{classNamePlural}}DataSource {
+    private firestore: Firestore;
+
+    constructor(@inject("DatabaseService") firestore: Firestore) {
+        this.firestore = firestore;
+    }
+    async get{{classNamePlural}}(params?: ApiParams): Promise<ApiResponse<{{className}}Model[]>> {
+        try {
+            const count = (await this.firestore.collection(path).count().get()).data().count;
+
+            let dPerPage = params?.perPage ?? 50;
+            if (params?.perPage == -1) {
+                dPerPage = count;
+            }
+
+            const res = await this.firestore.collection(path).limit(dPerPage).orderBy("createdAt", "desc").get();
+            const data = res.docs.map(one => ({ ...one.data(), id: one.id } as {{className}}Model));
+
+            return { data, total: count, page: params?.page ?? 1, perPage: params?.perPage ?? 50, pages: Math.ceil((count / (params?.perPage ?? 50))) };
+        } catch (e) {
+            throw new ServiceError(500, "Erreur de recuperation des");
+        }
+    }
+    async get{{className}}ById(id: string): Promise<ApiResponse<{{className}}Model | null>> {
+        try {
+            const res = await this.firestore.collection(path).doc(id).get();
+            const data = res.exists ? { ...res.data(), id: res.id } as {{className}}Model : null;
+            return { data };
+        } catch (e) {
+            throw new ServiceError(500, "Erreur de recuperation d");
+        }
+    }
+    async update{{className}}ById(dto: UpdateDto<Partial<{{className}}Model>>): Promise<ApiResponse<{{className}}Model>> {
+        try {
+            await this.firestore.collection(path).doc(dto.id).update(dto.data);
+            const res = await this.firestore.collection(path).doc(dto.id).get();
+            const data = { ...res.data(), id: res.id } as {{className}}Model;
+            return { data };
+        } catch (e) {
+            throw new ServiceError(500, "Erreur de la mise a jour d");
+        }
+    }
+    async delete{{className}}ById(id: string): Promise<ApiResponse<{{className}}Model>> {
+        try {
+            const data = (await this.get{{className}}ById(id)).data;
+            if (data === null) throw new ServiceError(404, "Erreur de suppression d");
+
+            await this.firestore.collection(path).doc(id).delete();
+
+            return { data };
+        } catch (e) {
+            throw new ServiceError(500, "Erreur de suppression d");
+        }
+    }
+}

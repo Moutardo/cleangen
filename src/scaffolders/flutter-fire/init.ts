@@ -7,9 +7,7 @@ type Data = {
 
 export const init: Action<null, Data> = {
     command: "init",
-    description: "Init flutter-fire core",
-    options: [
-    ],
+    description: "Init core",
     runners: [
         {
             type: "customForData",

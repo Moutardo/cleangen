@@ -1,0 +1,84 @@
+import { injectable, inject } from "tsyringe";
+import { ServiceError } from "../../../../core/errors/errors";
+import { ServiceFailure } from "../../../../core/errors/failures";
+import { ApiParams, ResultFuture, ApiResponse } from "../../../../core/utils/typedef";
+import { Add{{className}}Dto } from "../../../../dto/add_{{entity}}_dto";
+import { UpdateDto } from "../../../../dto/update_dto";
+import { {{className}} } from "../../domain/entities/{{entity}}";
+import { {{classNamePlural}}Repository } from "../../domain/repositories/{{entityPlural}}_repository";
+import { {{classNamePlural}}DataSource } from "../data_sources/{{entityPlural}}_data_source";
+
+@injectable()
+export class {{classNamePlural}}RepositoryImplementation implements {{classNamePlural}}Repository {
+    {{entityPlural}}DataSource: {{classNamePlural}}DataSource;
+
+    constructor(@inject("{{classNamePlural}}DataSource") {{entityPlural}}DataSource: {{classNamePlural}}DataSource) {
+        this.{{entityPlural}}DataSource = {{entityPlural}}DataSource;
+    }
+
+    async get{{classNamePlural}}(params?: ApiParams): ResultFuture<ApiResponse<{{className}}[]>> {
+        try {
+            return await this.{{entityPlural}}DataSource.get{{classNamePlural}}(params);
+        } catch (e) {
+            let code = 500;
+            let message = "Unknown error";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async get{{className}}ById(id: string): ResultFuture<ApiResponse<{{className}} | null>> {
+        try {
+            return await this.{{entityPlural}}DataSource.get{{className}}ById(id);
+        } catch (e) {
+            let code = 500;
+            let message = "Unknown error";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async add{{className}}(add{{className}}Dto: Add{{className}}Dto): ResultFuture<ApiResponse<{{className}}>> {
+        try {
+            return await this.{{entityPlural}}DataSource.add{{className}}(add{{className}}Dto);
+        } catch (e) {
+            let code = 500;
+            let message = "Unknown error";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async update{{className}}ById(dto: UpdateDto<Partial<{{className}}>>): ResultFuture<ApiResponse<{{className}}>> {
+        try {
+            return await this.{{entityPlural}}DataSource.update{{className}}ById(dto);
+        } catch (e) {
+            let code = 500;
+            let message = "Unknown error";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async delete{{className}}ById(id: string): ResultFuture<ApiResponse<{{className}}>> {
+        try {
+            return await this.{{entityPlural}}DataSource.delete{{className}}ById(id);
+        } catch (e) {
+            let code = 500;
+            let message = "Unknown error";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+}
