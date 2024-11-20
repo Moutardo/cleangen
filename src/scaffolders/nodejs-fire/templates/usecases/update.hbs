@@ -6,7 +6,7 @@ import { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_
 import { {{className}} } from "../entities/{{entity}}";
 
 @singleton()
-export class UpdateBookingById implements UsecaseWithParams<{{className}}, UpdateDto<Partial<{{className}}>>> {
+export class Update{{className}}ById implements UsecaseWithParams<{{className}}, UpdateDto<Partial<{{className}}>>> {
     private repsitory: {{classNamePlural}}Repository;
 
     constructor(@inject("{{classNamePlural}}Repository") repsitory: {{classNamePlural}}Repository) {
@@ -14,6 +14,6 @@ export class UpdateBookingById implements UsecaseWithParams<{{className}}, Updat
     }
 
     async call(dto: UpdateDto<Partial<{{className}}>>): ResultFuture<ApiResponse<{{className}}>> {
-        return await this.repsitory.updateBookingById(dto);
+        return await this.repsitory.update{{className}}ById(dto);
     }
 }

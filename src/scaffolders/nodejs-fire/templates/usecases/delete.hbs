@@ -5,7 +5,7 @@ import { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_
 import { {{className}} } from "../entities/{{entity}}";
 
 @singleton()
-export class DeleteBookingById implements UsecaseWithParams<{{className}}, string> {
+export class Delete{{className}}ById implements UsecaseWithParams<{{className}}, string> {
     private repsitory: {{classNamePlural}}Repository;
 
     constructor(@inject("{{classNamePlural}}Repository") repsitory: {{classNamePlural}}Repository) {
@@ -13,6 +13,6 @@ export class DeleteBookingById implements UsecaseWithParams<{{className}}, strin
     }
 
     async call(id: string): ResultFuture<ApiResponse<{{className}}>> {
-        return await this.repsitory.deleteBookingById(id);
+        return await this.repsitory.delete{{className}}ById(id);
     }
 }
