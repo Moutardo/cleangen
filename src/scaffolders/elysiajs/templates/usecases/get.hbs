@@ -1,0 +1,16 @@
+import { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import { ResultFuture, ApiResponse } from "../../../../core/utils/typedef";
+import { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+import { {{className}} } from "../entities/{{entity}}";
+
+export class Get{{className}}ById implements UsecaseWithParams<{{className}} | null, number> {
+    private {{entityPlural}}Repository: {{classNamePlural}}Repository;
+
+    constructor({{entityPlural}}Repository: {{classNamePlural}}Repository) {
+        this.{{entityPlural}}Repository = {{entityPlural}}Repository;
+    }
+
+    async call(id: number): ResultFuture<ApiResponse<{{className}} | null>> {
+        return await this.{{entityPlural}}Repository.get{{className}}ById(id);
+    }
+}
