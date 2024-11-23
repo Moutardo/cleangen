@@ -71,7 +71,7 @@ export class {{classNamePlural}}DataSourceImplementation implements {{classNameP
             throw new ServiceError(code, message);
         }
     }
-    async update{{className}}ById(updateDto: UpdateDto<Partial<Omit<{{className}}Model, "id">>>): Promise<ApiResponse<{{className}}Model>> {
+    async update{{className}}ById(updateDto: UpdateDto<Partial<{{className}}Model>>): Promise<ApiResponse<{{className}}Model>> {
         try {
             const data = await this.databaseService.databaseClient.{{entityPlural}}.update({
                 where: {
