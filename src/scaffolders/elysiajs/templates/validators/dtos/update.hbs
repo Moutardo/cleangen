@@ -1,0 +1,7 @@
+import { t } from 'elysia';
+
+export const Update{{className}}BodyV = t.Object({
+{{#each variables}}
+  {{variable}}: {{{wrapTypeBoxForUpdate (toTypeBoxBase primaryType) nullable optional}}}{{#if @last}}{{else}},{{/if}}
+{{/each}}
+});

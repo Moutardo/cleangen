@@ -1,0 +1,17 @@
+import type { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import type { ResultFuture, ApiResponse } from "../../../../core/utils/typedef";
+import type { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+import type { {{className}} } from "../entities/{{entity}}";
+import type { Add{{className}}Dto } from "../../../../dtos/add_{{entity}}_dto";
+
+export class Add{{className}} implements UsecaseWithParams<{{className}}, Add{{className}}Dto> {
+    private {{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository;
+
+    constructor({{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository) {
+        this.{{classInstanceNamePlural}}Repository = {{classInstanceNamePlural}}Repository;
+    }
+
+    async call(add{{className}}Dto: Add{{className}}Dto): ResultFuture<ApiResponse<{{className}}>> {
+        return await this.{{classInstanceNamePlural}}Repository.add{{className}}(add{{className}}Dto);
+    }
+}

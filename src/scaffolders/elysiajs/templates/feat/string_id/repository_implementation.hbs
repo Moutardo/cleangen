@@ -1,0 +1,121 @@
+import { ServiceError } from "../../../../core/errors/errors";
+import { ServiceFailure } from "../../../../core/errors/failures";
+import type { ApiParams, ResultFuture, ApiResponse, ApiPagedResponse } from "../../../../core/utils/typedef";
+import type { Add{{className}}Dto } from "../../../../dtos/add_{{entity}}_dto";
+import type { UpdateWithTypedIdDto } from "../../../../dtos/update_with_typed_id_dto";
+import type { {{className}} } from "../../domain/entities/{{entity}}";
+import type { {{classNamePlural}}Repository } from "../../domain/repositories/{{entityPlural}}_repository";
+import type { {{classNamePlural}}DataSource } from "../data_sources/{{entityPlural}}_data_source";
+
+export class {{classNamePlural}}RepositoryImplementation implements {{classNamePlural}}Repository {
+    {{classInstanceNamePlural}}DataSource: {{classNamePlural}}DataSource;
+
+    constructor({{classInstanceNamePlural}}DataSource: {{classNamePlural}}DataSource) {
+        this.{{classInstanceNamePlural}}DataSource = {{classInstanceNamePlural}}DataSource;
+    }
+
+    async get{{classNamePlural}}(params?: ApiParams): ResultFuture<ApiPagedResponse<{{className}}[]>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.get{{classNamePlural}}(params);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while fetching {{entityPluralLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async search{{classNamePlural}}(criteria: Partial<Add{{className}}Dto>, params?: ApiParams): ResultFuture<ApiPagedResponse<{{className}}[]>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.search{{classNamePlural}}(criteria, params);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while fetching {{entityPluralLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async search{{className}}(criteria: Partial<Add{{className}}Dto>): ResultFuture<ApiResponse<{{className}} | null>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.search{{className}}(criteria);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while fetching {{entityLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async get{{className}}ById(id: string): ResultFuture<ApiResponse<{{className}} | null>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.get{{className}}ById(id);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while fetching {{entityLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async add{{classNamePlural}}(add{{classNamePlural}}Dto: Add{{className}}Dto[], upsert?: boolean): ResultFuture<ApiResponse<{{className}}[]>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.add{{classNamePlural}}(add{{classNamePlural}}Dto, upsert);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while adding {{entityPluralLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async add{{className}}(add{{className}}Dto: Add{{className}}Dto): ResultFuture<ApiResponse<{{className}}>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.add{{className}}(add{{className}}Dto);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while adding {{entityLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async update{{className}}ById(updateDto: UpdateWithTypedIdDto<Partial<Add{{className}}Dto>, string>): ResultFuture<ApiResponse<{{className}}>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.update{{className}}ById(updateDto);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while updating {{entityLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+    async delete{{className}}ById(id: string): ResultFuture<ApiResponse<{{className}}>> {
+        try {
+            return await this.{{classInstanceNamePlural}}DataSource.delete{{className}}ById(id);
+        } catch (e) {
+            let code = 500;
+            let message = "Error while deleting {{entityLiteral}}";
+            if (e instanceof ServiceError) {
+                code = e.code;
+                message = e.message;
+            }
+            return new ServiceFailure(code, message);
+        }
+    }
+}

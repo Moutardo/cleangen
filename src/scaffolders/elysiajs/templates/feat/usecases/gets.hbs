@@ -1,0 +1,16 @@
+import type { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import type { ApiParams, ResultFuture, ApiPagedResponse } from "../../../../core/utils/typedef";
+import type { {{className}} } from "../entities/{{entity}}";
+import type { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+
+export class Get{{classNamePlural}} implements UsecaseWithParams<{{className}}[], ApiParams | undefined> {
+    private {{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository;
+
+    constructor({{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository) {
+        this.{{classInstanceNamePlural}}Repository = {{classInstanceNamePlural}}Repository;
+    }
+
+    async call(params?: ApiParams): ResultFuture<ApiPagedResponse<{{className}}[]>> {
+        return await this.{{classInstanceNamePlural}}Repository.get{{classNamePlural}}(params);
+    }
+}

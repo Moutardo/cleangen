@@ -1,0 +1,10 @@
+import { t } from 'elysia';
+import { {{className}}V } from '../models/{{entity}}_v';
+
+export const Get{{classNamePlural}}ResponseV = t.Object({
+    data: t.Optional(t.Array({{className}}V)),
+    total: t.Optional(t.Number()),
+    page: t.Optional(t.Number()),
+    perPage: t.Optional(t.Number()),
+    pages: t.Optional(t.Number())
+});

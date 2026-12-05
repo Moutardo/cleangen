@@ -1,0 +1,120 @@
+import Elysia, { t } from "elysia";
+import { permissionGuard } from "../../../../guards/permission_guard";
+import { Failure } from "../../../../core/errors/failures";
+import { FailureV } from "../../../../validators/dtos/failure_v";
+import { Get{{classNamePlural}}ResponseV } from "../../../../validators/dtos/get_{{entityPlural}}_response_v";
+import { authGuard } from "../../../../guards/auth_guard";
+import { {{classInstanceNamePlural}}Usecases } from "../../../../features/{{entityPlural}}/{{entityPlural}}_container";
+import { extname } from "path";
+import { services } from "../../../../injection_container";
+import { FileExtensions, FileType } from "../../../../core/services/files_extensions_service/file_type";
+import type { Add{{className}}Dto } from "../../../../dtos/add_{{entity}}_dto";
+import { import{{className}}V } from "../../../../validators/dtos/import_{{entity}}_v";
+
+export const import{{classNamePlural}} = new Elysia().group("", (app) =>
+    app
+        .use(authGuard)
+        .use(permissionGuard("{{entityPluralWithDash}}", "create"))
+        .post("import", async ({ status, body }) => {
+            const fileExtension = extname(body.file.name);
+            if (
+                !services.filesExtensionsService.autorizedFile(fileExtension, {
+                    fileTypesList: [
+                        { extension: FileExtensions["csv"], "fileType": FileType.Text },
+                        { extension: FileExtensions["json"], "fileType": FileType.Text },
+                        { extension: FileExtensions["xls"], "fileType": FileType.Document },
+                        { extension: FileExtensions["xlsx"], "fileType": FileType.Document }
+                    ]
+                })
+            )
+                return status(500, {
+                    code: 500,
+                    message: "Unauthorized file"
+                });
+
+            const file = body.file;
+
+            const buffer = Buffer.from(await file.arrayBuffer());
+
+            let data: Add{{className}}Dto[] = [];
+
+            if (fileExtension === ".csv") {
+                try {
+                    const parsedData = await services.csvService.readCsv<Add{{className}}Dto>(buffer);
+
+                    if (parsedData.length === 0)
+                        return status(500, { code: 500, message: "The CSV file is empty" });
+
+                    data = parsedData;
+
+                } catch {
+                    return status(500, {
+                        code: 500,
+                        message: "Invalid CSV format or parsing error"
+                    });
+                }
+            } else if (fileExtension === ".json") {
+                try {
+                    const jsonString = buffer.toString("utf8");
+                    const parsedData = JSON.parse(jsonString);
+                    data = Array.isArray(parsedData) ? parsedData : [parsedData];
+
+                } catch {
+                    return status(500, {
+                        code: 500,
+                        message: "Invalid JSON format or structure"
+                    });
+                }
+            } else if (fileExtension === ".xls" || fileExtension === ".xlsx") {
+                try {
+                    const parsedData = await services.excelService.readExcel<Add{{className}}Dto>(buffer);
+
+                    if (parsedData.length === 0)
+                        return status(500, { code: 500, message: "The Excel file is empty" });
+
+                    data = parsedData;
+
+                } catch {
+                    return status(500, {
+                        code: 500,
+                        message: "Invalid Excel file or parsing error"
+                    });
+                }
+            }
+
+            if (data.length) {
+                const isValid = import{{className}}V.Check(data);
+
+                if (!isValid) {
+                    const firstError = import{{className}}V.Errors(data).First();
+                    return status(422, {
+                        code: 422,
+                        message: firstError ? `Field '${firstError.path.substring(1)}': ${firstError.message}` : "Validation failed"
+                    });
+                }
+
+                const res = await {{classInstanceNamePlural}}Usecases.add{{classNamePlural}}.call({ data, upsert: body.upsert });
+
+                if (res instanceof Failure) {
+                    if (res.code === 409)
+                        return status(res.code, { code: res.code, message: res.message });
+                    return status(500, { code: res.code, message: res.message });
+                }
+
+                return status(201, res);
+            }
+
+            return status(500, { code: 500, message: "Error while importing the file" });
+        }, {
+            body: t.Object({
+                file: t.File(),
+                upsert: t.Optional(t.BooleanString())
+            }),
+            response: {
+                201: Get{{classNamePlural}}ResponseV,
+                409: FailureV,
+                422: FailureV,
+                500: FailureV
+            }
+        })
+)

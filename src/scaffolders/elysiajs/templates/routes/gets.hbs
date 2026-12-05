@@ -1,0 +1,29 @@
+import Elysia from "elysia";
+import { apiParamsMiddleware } from "../../../../middlewares/api_params_middleware";
+import { permissionGuard } from "../../../../guards/permission_guard";
+import { Failure } from "../../../../core/errors/failures";
+import { FailureV } from "../../../../validators/dtos/failure_v";
+import { Get{{classNamePlural}}ResponseV } from "../../../../validators/dtos/get_{{entityPlural}}_response_v";
+import { authGuard } from "../../../../guards/auth_guard";
+import { {{classInstanceNamePlural}}Usecases } from "../../../../features/{{entityPlural}}/{{entityPlural}}_container";
+import { ApiParamsV } from "../../../../validators/dtos/api_params_v";
+
+export const get{{classNamePlural}} = new Elysia().group("", (app) =>
+    app
+        .use(authGuard)
+        .use(permissionGuard("{{entityPluralWithDash}}", "read"))
+        .use(apiParamsMiddleware)
+        .get("", async ({ apiParams, status }) => {
+            const res = await {{classInstanceNamePlural}}Usecases.get{{classNamePlural}}.call(apiParams);
+            if (res instanceof Failure)
+                return status(500, { code: res.code, message: res.message });
+
+            return status(200, res);
+        }, {
+            query: ApiParamsV,
+            response: {
+                200: Get{{classNamePlural}}ResponseV,
+                500: FailureV
+            }
+        })
+)

@@ -1,0 +1,16 @@
+import type { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import type { ResultFuture, ApiResponse } from "../../../../core/utils/typedef";
+import type { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+import type { {{className}} } from "../entities/{{entity}}";
+
+export class Delete{{className}}ById implements UsecaseWithParams<{{className}}, string> {
+    private {{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository;
+
+    constructor({{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository) {
+        this.{{classInstanceNamePlural}}Repository = {{classInstanceNamePlural}}Repository;
+    }
+
+    async call(id: string): ResultFuture<ApiResponse<{{className}}>> {
+        return await this.{{classInstanceNamePlural}}Repository.delete{{className}}ById(id);
+    }
+}

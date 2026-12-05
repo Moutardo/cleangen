@@ -1,11 +1,15 @@
-import { {{className}} } from "../../domain/entities/{{entity}}";
+import type { {{className}} } from "../../domain/entities/{{entity}}";
 
 export class {{className}}Model implements {{className}} {
     {{#each variables}}
     {{variable}}{{#if optional}}?{{/if}}: {{type}};
     {{/each}}
 
-    constructor({{#each variables}}{{variable}}{{#if optional}}?{{/if}}: {{type}}{{#if @last}}{{else}}, {{/if}}{{/each}}) {
+    constructor(
+        {{#each variables}}
+        {{variable}}{{#if optional}}?{{/if}}: {{type}}{{#if @last}}{{else}}, {{/if}}
+        {{/each}}
+    ) {
         {{#each variables}}
         this.{{variable}} = {{variable}};
         {{/each}}

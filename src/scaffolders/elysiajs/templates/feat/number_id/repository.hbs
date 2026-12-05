@@ -1,0 +1,15 @@
+import type { ApiParams, ResultFuture, ApiResponse, ApiPagedResponse } from "../../../../core/utils/typedef";
+import type { Add{{className}}Dto } from "../../../../dtos/add_{{entity}}_dto";
+import type { UpdateDto } from "../../../../dtos/update_dto";
+import type { {{className}} } from "../entities/{{entity}}";
+
+export interface {{classNamePlural}}Repository {
+    get{{classNamePlural}}(params?: ApiParams): ResultFuture<ApiPagedResponse<{{className}}[]>>;
+    search{{classNamePlural}}(criteria: Partial<Add{{className}}Dto>, params?: ApiParams): ResultFuture<ApiPagedResponse<{{className}}[]>>
+    search{{className}}(criteria: Partial<Add{{className}}Dto>): ResultFuture<ApiResponse<{{className}} | null>>;
+    get{{className}}ById(id: number): ResultFuture<ApiResponse<{{className}} | null>>;
+    add{{classNamePlural}}(add{{classNamePlural}}Dto: Add{{className}}Dto[], upsert?: boolean): ResultFuture<ApiResponse<{{className}}[]>>;
+    add{{className}}(add{{className}}Dto: Add{{className}}Dto): ResultFuture<ApiResponse<{{className}}>>;
+    update{{className}}ById(dto: UpdateDto<Partial<Add{{className}}Dto>>): ResultFuture<ApiResponse<{{className}}>>;
+    delete{{className}}ById(id: number): ResultFuture<ApiResponse<{{className}}>>;
+}

@@ -1,0 +1,45 @@
+import { asClass } from "awilix";
+import { container } from "../../injection_container";
+import { {{classNamePlural}}DataSourceImplementation } from "./data/data_sources/{{entityPlural}}_data_source";
+import { {{classNamePlural}}RepositoryImplementation } from "./data/repositories/{{entityPlural}}_repository_implementation";
+import { Get{{className}}ById } from "./domain/usecases/get_{{entity}}_by_id";
+import { Get{{classNamePlural}} } from "./domain/usecases/get_{{entityPlural}}";
+import { Search{{classNamePlural}} } from "./domain/usecases/search_{{entityPlural}}";
+import { Search{{className}} } from "./domain/usecases/search_{{entity}}";
+import { Add{{classNamePlural}} } from "./domain/usecases/add_{{entityPlural}}";
+import { Add{{className}} } from "./domain/usecases/add_{{entity}}";
+import { Update{{className}}ById } from "./domain/usecases/update_{{entity}}_by_id";
+import { Delete{{className}}ById } from "./domain/usecases/delete_{{entity}}_by_id";
+
+
+/// DI
+container.register({ {{classInstanceNamePlural}}DataSource: asClass({{classNamePlural}}DataSourceImplementation).singleton() });
+container.register({ {{classInstanceNamePlural}}Repository: asClass({{classNamePlural}}RepositoryImplementation).singleton() });
+container.register({ get{{classNamePlural}}: asClass(Get{{classNamePlural}}).singleton() });
+container.register({ search{{classNamePlural}}: asClass(Search{{classNamePlural}}).singleton() });
+container.register({ search{{className}}: asClass(Search{{className}}).singleton() });
+container.register({ get{{className}}ById: asClass(Get{{className}}ById).singleton() });
+container.register({ add{{classNamePlural}}: asClass(Add{{classNamePlural}}).singleton() });
+container.register({ add{{className}}: asClass(Add{{className}}).singleton() });
+container.register({ update{{className}}ById: asClass(Update{{className}}ById).singleton() });
+container.register({ delete{{className}}ById: asClass(Delete{{className}}ById).singleton() });
+
+/// Resolved dependencies
+const get{{classNamePlural}} = container.resolve<Get{{classNamePlural}}>("get{{classNamePlural}}");
+const search{{classNamePlural}} = container.resolve<Search{{classNamePlural}}>("search{{classNamePlural}}");
+const search{{className}} = container.resolve<Search{{className}}>("search{{className}}");
+const get{{className}}ById = container.resolve<Get{{className}}ById>("get{{className}}ById");
+const add{{classNamePlural}} = container.resolve<Add{{classNamePlural}}>("add{{classNamePlural}}");
+const add{{className}} = container.resolve<Add{{className}}>("add{{className}}");
+const update{{className}}ById = container.resolve<Update{{className}}ById>("update{{className}}ById");
+const delete{{className}}ById = container.resolve<Delete{{className}}ById>("delete{{className}}ById");
+export const {{classInstanceNamePlural}}Usecases = {
+    get{{classNamePlural}},
+    search{{classNamePlural}},
+    search{{className}},
+    get{{className}}ById,
+    add{{classNamePlural}},
+    add{{className}},
+    update{{className}}ById,
+    delete{{className}}ById
+};

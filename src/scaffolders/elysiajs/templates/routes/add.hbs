@@ -1,0 +1,33 @@
+import Elysia from "elysia";
+import { permissionGuard } from "../../../../guards/permission_guard";
+import { Failure } from "../../../../core/errors/failures";
+import { FailureV } from "../../../../validators/dtos/failure_v";
+import { Get{{className}}ResponseV } from "../../../../validators/dtos/get_{{entity}}_response_v";
+import { Add{{className}}BodyV } from "../../../../validators/dtos/add_{{entity}}_body_v";
+import { historiesMiddleware } from "../../../../middlewares/histories_middleware";
+import { authGuard } from "../../../../guards/auth_guard";
+import { {{classInstanceNamePlural}}Usecases } from "../../../../features/{{entityPlural}}/{{entityPlural}}_container";
+
+export const add{{className}} = new Elysia().group("", (app) =>
+    app
+        .use(authGuard)
+        .use(permissionGuard("{{entityPluralWithDash}}", "create"))
+        .use(historiesMiddleware("{{entityPluralWithDash}}", "create"))
+        .post("", async ({ status, body }) => {
+            const res = await {{classInstanceNamePlural}}Usecases.add{{className}}.call(body);
+            if (res instanceof Failure) {
+                if (res.code === 409)
+                    return status(res.code, { code: res.code, message: res.message });
+                return status(500, { code: res.code, message: res.message });
+            }
+
+            return status(201, res);
+        }, {
+            body: Add{{className}}BodyV,
+            response: {
+                201: Get{{className}}ResponseV,
+                409: FailureV,
+                500: FailureV
+            }
+        })
+)

@@ -1,0 +1,5 @@
+export interface Add{{className}}Dto {
+    {{#each variables}}
+    {{variable}}{{#if optional}}?{{/if}}: {{type}};
+    {{/each}}
+}

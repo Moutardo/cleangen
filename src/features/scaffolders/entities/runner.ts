@@ -59,7 +59,7 @@ type CustomRunnerForOption<O, D> = {
 type Checker<O, D> = {
     type: "checker",
     check(params: { options: O, data: D, tools: ToolsService }): boolean,
-    runners: Runner<O, D>[]
+    runners: ((params: { options: O, data: D, tools: ToolsService }) => Runner<O, D>[]) | Runner<O, D>[]
 };
 
 export type Runner<O, D> = TemplageRunner | FileRunner<D> | OptionRunner<O> | CustomRunnerForData<O, D> | CustomRunnerForOption<O, D> | Checker<O, D>;

@@ -1,0 +1,30 @@
+import Elysia, { t } from "elysia";
+import { permissionGuard } from "../../../../guards/permission_guard";
+import { Failure } from "../../../../core/errors/failures";
+import { FailureV } from "../../../../validators/dtos/failure_v";
+import { Get{{className}}ResponseV } from "../../../../validators/dtos/get_{{entity}}_response_v";
+import { historiesWithOldDataMiddleware } from "../../../../middlewares/histories_with_old_data_middleware";
+import { authGuard } from "../../../../guards/auth_guard";
+import { {{classInstanceNamePlural}}Usecases } from "../../../../features/{{entityPlural}}/{{entityPlural}}_container";
+
+export const delete{{className}} = new Elysia().group("", (app) =>
+    app
+        .use(authGuard)
+        .use(permissionGuard("{{entityPluralWithDash}}", "delete"))
+        .use(historiesWithOldDataMiddleware("{{entityPluralWithDash}}", "delete", { historiesGetterEnabled: true, oldDataFetcher: (id: number) => {{classInstanceNamePlural}}Usecases.get{{className}}ById.call(id) }))
+        .delete(":id", async ({ status, params }) => {
+            const res = await {{classInstanceNamePlural}}Usecases.delete{{className}}ById.call(params.id);
+            if (res instanceof Failure)
+                return status(500, { code: res.code, message: res.message });
+
+            return status(200, res);
+        }, {
+            params: t.Object({
+                id: t.Number()
+            }),
+            response: {
+                200: Get{{className}}ResponseV,
+                500: FailureV
+            }
+        })
+)

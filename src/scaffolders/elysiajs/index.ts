@@ -3,8 +3,8 @@ import { generate } from "./generate";
 import { init } from "./init";
 
 export const entry: Scaffolder = {
-    name: "nodejs fire",
-    description: "NodeJs Fire clean CLI",
+    name: "Elysia js",
+    description: "Elysia js clean CLI",
     actions: [
         generate,
         init

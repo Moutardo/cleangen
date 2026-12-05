@@ -9,10 +9,19 @@ const runnerFcts = async (runner: Runner<any, any>, { options, data, tools }: { 
     let current_options = options;
     if (runner.type === "checker") {
         if (runner.check({ options: current_options, data: current_data, tools })) {
-            for (let runner2 of runner.runners) {
-                const { data, options } = await runnerFcts(runner2, { options: current_options, data: current_data, tools });
-                current_data = data;
-                current_options = options;
+            if (typeof runner.runners === "function") {
+                const runners = runner.runners({ options: current_options, data: current_data, tools });
+                for (let runner2 of runners) {
+                    const { data, options } = await runnerFcts(runner2, { options: current_options, data: current_data, tools });
+                    current_data = data;
+                    current_options = options;
+                }
+            } else {
+                for (let runner2 of runner.runners) {
+                    const { data, options } = await runnerFcts(runner2, { options: current_options, data: current_data, tools });
+                    current_data = data;
+                    current_options = options;
+                }
             }
         }
     } else if (["option", "customForOption"].includes(runner.type)) {

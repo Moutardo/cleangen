@@ -1,0 +1,17 @@
+import type { UsecaseWithParams } from "../../../../core/usecases/usecase_with_params";
+import type { ApiParams, ResultFuture, ApiPagedResponse } from "../../../../core/utils/typedef";
+import type { {{className}} } from "../entities/{{entity}}";
+import type { Add{{className}}Dto } from "../../../../dtos/add_{{entity}}_dto";
+import type { {{classNamePlural}}Repository } from "../repositories/{{entityPlural}}_repository";
+
+export class Search{{classNamePlural}} implements UsecaseWithParams<{{className}}[], {criteria: Partial<Add{{className}}Dto>, params?: ApiParams}> {
+    private {{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository;
+
+    constructor({{classInstanceNamePlural}}Repository: {{classNamePlural}}Repository) {
+        this.{{classInstanceNamePlural}}Repository = {{classInstanceNamePlural}}Repository;
+    }
+
+    async call({criteria, params}: {criteria: Partial<Add{{className}}Dto>, params?: ApiParams}): ResultFuture<ApiPagedResponse<{{className}}[]>> {
+        return await this.{{classInstanceNamePlural}}Repository.search{{classNamePlural}}(criteria, params);
+    }
+}

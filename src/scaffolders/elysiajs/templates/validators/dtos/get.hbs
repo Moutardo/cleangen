@@ -1,0 +1,6 @@
+import { t } from 'elysia';
+import { {{className}}V } from '../models/{{entity}}_v';
+
+export const Get{{className}}ResponseV = t.Object({
+    data: t.Optional(t.Nullable({{className}}V))
+});

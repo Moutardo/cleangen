@@ -1,0 +1,21 @@
+import Elysia from "elysia";
+import { get{{classNamePlural}} } from "./get_{{entityPlural}}";
+import { get{{className}} } from "./get_{{entity}}";
+import { add{{className}} } from "./add_{{entity}}";
+import { update{{className}} } from "./update_{{entity}}";
+import { delete{{className}} } from "./delete_{{entity}}";
+import { export{{classNamePlural}} } from "./export_{{entityPlural}}";
+import { import{{classNamePlural}} } from "./import_{{entityPlural}}";
+
+const {{classInstanceNamePlural}} = new Elysia({ prefix: "{{entityPluralWithDash}}", tags: ["{{entityPluralWithDash}}"] });
+
+{{classInstanceNamePlural}}
+    .use(get{{classNamePlural}})
+    .use(get{{className}})
+    .use(add{{className}})
+    .use(update{{className}})
+    .use(delete{{className}})
+    .use(export{{classNamePlural}})
+    .use(import{{classNamePlural}});
+
+export default {{classInstanceNamePlural}};

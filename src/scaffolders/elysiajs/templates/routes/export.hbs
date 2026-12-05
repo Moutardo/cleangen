@@ -1,0 +1,93 @@
+import Elysia, { t } from "elysia";
+import { apiParamsMiddleware } from "../../../../middlewares/api_params_middleware";
+import { permissionGuard } from "../../../../guards/permission_guard";
+import { Failure } from "../../../../core/errors/failures";
+import { FailureV } from "../../../../validators/dtos/failure_v";
+import { authGuard } from "../../../../guards/auth_guard";
+import { {{classInstanceNamePlural}}Usecases } from "../../../../features/{{entityPlural}}/{{entityPlural}}_container";
+import { ApiParamsV } from "../../../../validators/dtos/api_params_v";
+import { services } from "../../../../injection_container";
+
+export const export{{classNamePlural}} = new Elysia().group("", (app) =>
+    app
+        .use(authGuard)
+        .use(permissionGuard("{{entityPluralWithDash}}", "read"))
+        .use(apiParamsMiddleware)
+        .post("export", async ({ apiParams, body, set, status }) => {
+            const res = await {{classInstanceNamePlural}}Usecases.get{{classNamePlural}}.call(apiParams);
+            if (res instanceof Failure)
+                return status(500, { code: res.code, message: res.message });
+
+            const format = body?.format ?? "xlsx";
+            const targetFields = body?.fields;
+
+            let data = res.data as (Record<string, unknown>[] | undefined);
+
+            if (targetFields?.length) {
+                data = data?.map({{classInstanceName}} => {
+                    const newObj: Record<string, unknown> = {};
+                    targetFields.forEach(field => {
+                        if (field in {{classInstanceName}}) {
+                            newObj[field] = {{classInstanceName}}[field];
+                        }
+                    });
+                    return newObj;
+                });
+            }
+
+            if (data) {
+                const timestampStr = services.dateService.format(new Date(), "YYYY-MM-DD HH-mm-ss");
+
+                if (format === "xlsx") {
+                    const file = await services.excelService.generateExcel(data);
+
+                    set.headers["Content-Type"] = "application/octet-stream";
+                    set.headers["Content-Disposition"] =
+                        `attachment; filename="{{entityPluralWithDash}}-export-${timestampStr}.xlsx"`;
+                    set.headers["Content-Length"] = file.length.toString();
+                    return file;
+                } else if (format === "csv") {
+                    const file = await services.csvService.generateCsv(data);
+
+                    set.headers["Content-Type"] = "application/octet-stream";
+                    set.headers["Content-Disposition"] =
+                        `attachment; filename="{{entityPluralWithDash}}-export-${timestampStr}.csv"`;
+                    set.headers["Content-Length"] = file.length.toString();
+                    return file;
+                } else if (format === "json") {
+                    const jsonString = JSON.stringify(data, null, 2);
+                    const file = Buffer.from(jsonString, "utf-8");
+
+                    set.headers["Content-Type"] = "application/json";
+                    set.headers["Content-Disposition"] =
+                        `attachment; filename="{{entityPluralWithDash}}-export-${timestampStr}.json"`;
+                    set.headers["Content-Length"] = file.length.toString();
+                    return file;
+                } else {
+                    const file = await services.chromiumlyService.generateDataPdf(data, "{{entityPluralLiteral}} export");
+
+                    set.headers["Content-Type"] = "application/octet-stream";
+                    set.headers["Content-Disposition"] =
+                        `attachment; filename="{{entityPluralWithDash}}-export-${timestampStr}.pdf"`;
+                    set.headers["Content-Length"] = file.length.toString();
+                    return file;
+                }
+            } else {
+                return status(500, { code: 500, message: "No {{entityPluralLiteral}} to export" });
+            }
+        }, {
+            query: ApiParamsV,
+            body: t.Optional(t.Object({
+                format: t.Optional(t.Enum({
+                    xlsx: "xlsx",
+                    csv: "csv",
+                    json: "json",
+                    pdf: "pdf"
+                })),
+                fields: t.Optional(t.Array(t.String()))
+            })),
+            response: {
+                500: FailureV
+            }
+        })
+)

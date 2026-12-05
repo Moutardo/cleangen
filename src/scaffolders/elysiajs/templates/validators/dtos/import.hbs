@@ -1,0 +1,10 @@
+import { t } from 'elysia';
+import { TypeCompiler } from "elysia/type-system";
+
+export const Import{{className}}V = t.Object({
+{{#each variables}}
+  {{variable}}: {{{wrapTypeBoxForUpdate (toTypeBoxBase primaryType) nullable optional}}}{{#if @last}}{{else}},{{/if}}
+{{/each}}
+});
+
+export const import{{className}}V = TypeCompiler.Compile(t.Array(Import{{className}}V));
